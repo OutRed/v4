@@ -35,7 +35,7 @@ const games = [...rows('games-a.txt'), ...rows('games-b.txt')].filter((r) => !re
   list.forEach((c) => { if (!catInfo[c]) throw new Error(`unknown category ${c} for ${root}`); });
   const slug = slugify(title);
   return { root, title, slug, cats: list, noindex: all.includes('noindex'), controls, about, tip,
-    src: `/g/assets/${root}/${old[root].file}`, img: old[root].img, url: `/games/${slug}/`, thumb: `/assets/thumbs/${slug}.webp`, oldTitle: old[root].title };
+    src: `/g/assets/${root}/${old[root].file}`, img: old[root].img, url: `/projects/${slug}/`, thumb: `/assets/thumbs/${slug}.webp`, oldTitle: old[root].title };
 }).sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
 {
   const seen = new Set();
@@ -85,21 +85,21 @@ const I = {
   share: ic('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'),
   x: ic('<path d="M18 6 6 18M6 6l12 12"/>', 16, 2.5),
 };
-const searchBox = (id) => `<form class="nav-search" action="/games/" role="search"><button type="submit" aria-label="Search">${I.search}</button><input type="search" name="q" id="${id}" autocomplete="off" placeholder="Search ${N} games" aria-label="Search games"></form>`;
+const searchBox = (id) => `<form class="nav-search" action="/projects/" role="search"><button type="submit" aria-label="Search">${I.search}</button><input type="search" name="q" id="${id}" autocomplete="off" placeholder="Search ${N} games" aria-label="Search games"></form>`;
 const nav = (active) => `<a class="skip" href="#main">Skip to content</a>
 <header class="navbar"><div class="nav-inner">
 <a href="/" class="nav-logo" aria-label="OutRed home"><span class="out">Out</span><span class="red">Red</span></a>
-<nav class="nav-links" aria-label="Main">${[['/games/', 'All Games'], ['/category/2-player/', '2 Player'], ['/category/driving/', 'Driving'], ['/category/shooting/', 'Shooting']].map(([u, t]) => `<a href="${u}"${active === u ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+<nav class="nav-links" aria-label="Main">${[['/projects/', 'All Games'], ['/category/2-player/', '2 Player'], ['/category/driving/', 'Driving'], ['/category/shooting/', 'Shooting']].map(([u, t]) => `<a href="${u}"${active === u ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 ${searchBox('nav-search')}
 <div class="nav-actions"><a href="/settings/" class="nav-btn" aria-label="Settings">${I.gear}</a><button class="nav-btn nav-hamburger" id="nav-menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button></div>
 </div>
-<div class="nav-drawer" id="nav-drawer" hidden>${searchBox('mobile-search')}<a href="/games/">All Games</a>${cats.slice(0, 6).map((c) => `<a href="${c.url}">${c.name}</a>`).join('')}<a href="/settings/">Settings</a></div>
+<div class="nav-drawer" id="nav-drawer" hidden>${searchBox('mobile-search')}<a href="/projects/">All Games</a>${cats.slice(0, 6).map((c) => `<a href="${c.url}">${c.name}</a>`).join('')}<a href="/settings/">Settings</a></div>
 </header>`;
 const footer = `<footer class="footer"><div class="container"><div class="footer-grid">
 <div class="footer-brand"><a href="/" class="nav-logo"><span class="out">Out</span><span class="red">Red</span></a><p>${N} free games that run in your browser. Nothing to download and no account to make.</p></div>
 <div class="footer-col"><h2>Categories</h2>${cats.slice(0, 8).map((c) => `<a href="${c.url}">${c.name} Games</a>`).join('')}</div>
 <div class="footer-col"><h2>Popular</h2>${popular.slice(0, 8).map((g) => `<a href="${g.url}">${esc(g.title)}</a>`).join('')}</div>
-<div class="footer-col"><h2>OutRed</h2><a href="/games/">All Games</a><a href="/settings/">Settings</a><a href="/settings/tabcloak.html">Tab Cloak</a><a href="/settings/panickey.html">Panic Key</a><a href="/chatroom.html">Chatroom</a><a href="/about.html">About and Contact</a><a href="/privacy.html">Privacy</a><a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">GitHub</a></div>
+<div class="footer-col"><h2>OutRed</h2><a href="/projects/">All Games</a><a href="/settings/">Settings</a><a href="/settings/tabcloak.html">Tab Cloak</a><a href="/settings/panickey.html">Panic Key</a><a href="/chatroom.html">Chatroom</a><a href="/about.html">About and Contact</a><a href="/privacy.html">Privacy</a><a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">GitHub</a></div>
 </div><div class="footer-bottom"><p>&copy; 2026 outred.org. Games belong to their creators.</p></div></div></footer>`;
 
 function page(p, { title, desc, body, active, noindex, ld, img, scripts = [], bodyAttr = '', preload = '' }) {
@@ -145,7 +145,7 @@ const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '')
 const alias = (g) => plain(`${g.title} ${g.oldTitle} ${g.root.replace(/%20|-/g, ' ')} ${g.cats.map((c) => catInfo[c].name).join(' ')}`).split(' ').filter((w, i, a) => w && a.indexOf(w) === i).join(' ');
 const card = (g, { eager = false, search = false, h = 'h3' } = {}) => `<a class="game-card" href="${g.url}"${search ? ` data-s="${alias(g)}"` : ''}><div class="game-card-thumb"><img src="${g.thumb}" alt="" width="480" height="300"${eager ? '' : ' loading="lazy" decoding="async"'}></div><div class="game-card-info"><${h} class="game-card-title">${esc(g.title)}</${h}></div></a>`;
 const grid = (list, o = {}, cls = '') => `<div class="games-grid ${cls}">${list.map((g, i) => card(g, { ...o, eager: i < (o.eager || 0) })).join('')}</div>`;
-const chips = (current) => `<nav class="cat-row" aria-label="Categories"><a class="cat-chip${current ? '' : ' active'}" href="/games/">All<span class="cat-count">${N}</span></a>${cats.map((c) => `<a class="cat-chip${c.id === current ? ' active" aria-current="page' : ''}" href="${c.url}">${c.name}<span class="cat-count">${c.games.length}</span></a>`).join('')}</nav>`;
+const chips = (current) => `<nav class="cat-row" aria-label="Categories"><a class="cat-chip${current ? '' : ' active'}" href="/projects/">All<span class="cat-count">${N}</span></a>${cats.map((c) => `<a class="cat-chip${c.id === current ? ' active" aria-current="page' : ''}" href="${c.url}">${c.name}<span class="cat-count">${c.games.length}</span></a>`).join('')}</nav>`;
 const crumbs = (list) => `<nav class="crumbs" aria-label="Breadcrumb">${list.map(([t, u]) => (u ? `<a href="${u}">${esc(t)}</a><span aria-hidden="true">/</span>` : esc(t))).join('')}</nav>`;
 const crumbLd = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([t, u], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(u ? { item: SITE + u } : {}) })) });
 const listLd = (list) => ({ '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + g.url, name: g.title })) });
@@ -169,18 +169,18 @@ const faq = [
   ['Will my progress be saved?', 'Most idle and strategy games save in your browser. Clearing your browsing data or using a private window will erase it.'],
 ];
 urls.push([page('index.html', {
-  title: 'OutRed: Unblocked Games to Play Free at School',
-  desc: `Play ${N} unblocked games free in your browser. Slope, Retro Bowl, Drive Mad, 2 player games and more. No download and no sign up.`,
+  title: 'OutRed: Free Online Games to Play in Your Browser',
+  desc: `Play ${N} free games right in your browser. Slope, Retro Bowl, Drive Mad, 2 player games and more. No download and no sign up.`,
   active: '/',
   ld: [{ '@type': 'WebSite', '@id': SITE + '/#site', name: 'OutRed', alternateName: 'outred.org', url: SITE + '/' }, { '@type': 'Organization', name: 'OutRed', url: SITE + '/', logo: SITE + '/assets/img/icon-512.png', sameAs: ['https://github.com/OutRed'] }],
   body: `<section class="hero"><div class="hero-bg"></div><div class="hero-grid"></div><div class="container"><div class="hero-content">
-<h1>Unblocked games, ready to play</h1>
+<h1>Free games, ready to play</h1>
 <p class="hero-sub">${N} free games that open right in your browser. Pick one and you are in.</p>
-<div class="hero-cta"><a href="/games/" class="btn btn-primary">${I.play} Browse all games</a><a href="/category/2-player/" class="btn btn-secondary">2 player games</a></div>
+<div class="hero-cta"><a href="/projects/" class="btn btn-primary">${I.play} Browse all games</a><a href="/category/2-player/" class="btn btn-secondary">2 player games</a></div>
 </div></div></section>
 <div class="container">
 <div class="ad-slot ad-leaderboard" id="ad-home-top"></div>
-<section class="section" style="padding-top:0"><div class="section-header"><h2 class="section-title">Popular games</h2><a href="/games/" class="section-link">View all ${N}</a></div>${grid(popular.slice(0, 18), { eager: 6 })}</section>
+<section class="section" style="padding-top:0"><div class="section-header"><h2 class="section-title">Popular games</h2><a href="/projects/" class="section-link">View all ${N}</a></div>${grid(popular.slice(0, 18), { eager: 6 })}</section>
 ${sections.map((id) => {
     const c = catBy[id];
     const pick = best(c.games.filter((g) => !used.has(g))).slice(0, 6);
@@ -195,13 +195,13 @@ ${faq.map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join('\n')}</section>
 </div>` }), 1]);
 
 /* All games */
-urls.push([page('games/index.html', {
-  title: `All ${N} Unblocked Games | OutRed`,
-  desc: `The full list of ${N} free unblocked games on OutRed, from 2048 to WORLDLE+. Search by name or pick a category and play in your browser.`.replace('WORLDLE', 'WORDLE'),
-  active: '/games/', scripts: ['games.js'], ld: [crumbLd([['Home', '/'], ['All Games']]), listLd(games)],
+urls.push([page('projects/index.html', {
+  title: `All ${N} Free Games | OutRed`,
+  desc: `The full list of ${N} free games on OutRed, from 2048 to WORLDLE+. Search by name or pick a category and play in your browser.`.replace('WORLDLE', 'WORDLE'),
+  active: '/projects/', scripts: ['games.js'], ld: [crumbLd([['Home', '/'], ['All Games']]), listLd(games)],
   body: `<div class="container">${crumbs([['Home', '/'], ['All Games']])}
-<div class="page-head"><h1>All unblocked games</h1><p>The whole collection from A to Z. Type a name, or choose a category to narrow it down.</p></div>
-<form class="page-search" id="page-search-form" action="/games/" role="search"><div id="page-search-wrap" class="page-search" style="margin:0"><span class="ps-icon">${I.search}</span><input type="search" name="q" id="page-search" autocomplete="off" placeholder="Search games" aria-label="Search games"><button type="button" class="ps-clear" id="search-clear" aria-label="Clear search">${I.x}</button></div></form>
+<div class="page-head"><h1>All games</h1><p>The whole collection from A to Z. Type a name, or choose a category to narrow it down.</p></div>
+<form class="page-search" id="page-search-form" action="/projects/" role="search"><div id="page-search-wrap" class="page-search" style="margin:0"><span class="ps-icon">${I.search}</span><input type="search" name="q" id="page-search" autocomplete="off" placeholder="Search games" aria-label="Search games"><button type="button" class="ps-clear" id="search-clear" aria-label="Clear search">${I.x}</button></div></form>
 ${chips()}
 <p class="results-count" id="results-count" aria-live="polite" style="margin-bottom:18px">${N} games</p>
 <div class="games-grid" id="games-grid">${games.map((g, i) => card(g, { search: true, eager: i < 6, h: 'h2' })).join('')}</div>
@@ -211,7 +211,7 @@ ${chips()}
 /* Categories */
 for (const c of cats) {
   const list = best(c.games);
-  const trail = [['Home', '/'], ['All Games', '/games/'], [`${c.name} Games`]];
+  const trail = [['Home', '/'], ['All Games', '/projects/'], [`${c.name} Games`]];
   urls.push([page(`category/${c.id}/index.html`, {
     title: `${c.title} | ${c.games.length} Free Games`, active: c.url,
     desc: cut(`${c.games.length} free ${c.name.toLowerCase()} games to play in your browser, including ${list.slice(0, 3).map((g) => g.title).join(', ')}. No download and no sign up needed.`, 164),
@@ -232,15 +232,15 @@ const andList = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + 
 
 for (const g of games) {
   const main = catBy[g.cats[0]];
-  const trail = [['Home', '/'], ['All Games', '/games/'], [`${main.name} Games`, main.url], [g.title]];
+  const trail = [['Home', '/'], ['All Games', '/projects/'], [`${main.name} Games`, main.url], [g.title]];
   const rel = related(g);
   const touch = /tap|swipe|touch|finger|phone/i.test(g.controls);
-  let title = `${g.title} Unblocked | Play Free on OutRed`;
-  if (title.length > 60) title = `${g.title} Unblocked | OutRed`;
+  let title = `${g.title} | Play Free on OutRed`;
+  if (title.length > 60) title = `${g.title} | Play on OutRed`;
   if (title.length > 65) title = `${g.title} | OutRed`;
-  const u = page(`games/${g.slug}/index.html`, {
+  const u = page(`projects/${g.slug}/index.html`, {
     title, noindex: g.noindex, img: g.thumb, active: '', scripts: ['player.js'],
-    desc: cut(`Play ${g.title} free in your browser. ${g.about}`, 160).length < 75 ? cut(`Play ${g.title} unblocked and free in your browser, with controls and tips. No download, no sign up and nothing to install.`, 164) : cut(`Play ${g.title} free in your browser. ${g.about}`, 160),
+    desc: cut(`Play ${g.title} free in your browser. ${g.about}`, 160).length < 75 ? cut(`Play ${g.title} free in your browser, with controls and tips. No download, no sign up and nothing to install.`, 164) : cut(`Play ${g.title} free in your browser. ${g.about}`, 160),
     preload: `<link rel="preload" as="image" href="${g.thumb}" fetchpriority="high">\n`,
     ld: [crumbLd(trail), { '@type': ['VideoGame', 'WebApplication'], name: g.title, url: SITE + g.url, image: SITE + g.thumb, description: g.about, genre: g.cats.map((c) => catInfo[c].name), gamePlatform: 'Web browser', operatingSystem: 'Any', applicationCategory: 'GameApplication', playMode: g.cats.includes('2-player') || g.cats.includes('io') ? 'MultiPlayer' : 'SinglePlayer', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }],
     body: `<div class="container">${crumbs(trail)}
@@ -276,7 +276,7 @@ const textPage = (p, title, desc, h1, html) => urls.push([page(p, { title, desc,
 textPage('about.html', 'About and Contact | OutRed', 'What OutRed is, how to report a broken game, and how creators can ask for a game to be credited or removed.', 'About OutRed', `<p>OutRed is a free site with ${N} games you can play in a browser. It started as a small project on GitHub, and the code is still <a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">open for anyone to read</a>.</p><h2>Report a broken game</h2><p>Games break when a browser changes or another site goes away. Tell us which one on <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a> and we will fix it or take it down.</p><h2>For game creators</h2><p>Games on OutRed belong to the people who made them. If one is yours and you want a credit, a link or its removal, message us on Discord or <a href="https://github.com/OutRed/v4/issues" target="_blank" rel="noopener">open an issue on GitHub</a> with the name of the game.</p>`);
 textPage('privacy.html', 'Privacy | OutRed', 'What OutRed stores in your browser, what Google Analytics collects, and what the games themselves may load.', 'Privacy', `<p>OutRed has no accounts, so we never ask for your name, email or password.</p><h2>Saved on your device</h2><p>Your theme, tab cloak, panic key and game saves stay in this browser. You can clear them from <a href="/settings/">Settings</a> or by clearing your browsing data.</p><h2>Visitor statistics</h2><p>We use Google Analytics to count visits and see which games are played. It uses cookies and collects things like your browser type, rough location and the pages you open. You can read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this data</a> or install <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">its opt out add on</a>.</p><h2>Inside the games</h2><p>Games are made by other people. Some load their own ads, statistics or online play from other companies, and those follow their own privacy rules.</p>`);
 page('chatroom.html', { title: 'Chatroom | OutRed', noindex: true, scripts: ['chat.js'], body: `<div class="container">${crumbs([['Home', '/'], ['Chatroom']])}<div class="page-head"><h1>Chatroom</h1><p>This is our Discord server, shown inside the page. It is not moderated by OutRed at all times, so you may see messages you do not like. <a href="${DISCORD}" target="_blank" rel="noopener" style="color:var(--accent)">Open it in Discord</a> instead if you prefer.</p></div><button type="button" class="btn btn-primary" id="enter-chat">Enter chat</button><div id="chat-box" style="height:min(720px,75vh);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden" hidden></div><div style="height:64px"></div></div>` });
-page('404.html', { title: 'Page not found | OutRed', noindex: true, body: `<div class="container"><div class="page-404" style="min-height:0;padding:64px 0 40px"><p class="big-num" aria-hidden="true">404</p><h1 style="font-size:1.6rem;margin:12px 0">This page does not exist</h1><p>The link may be old. Here are some games that do exist.</p><a href="/games/" class="btn btn-primary">Browse all games</a></div>${grid(popular.slice(0, 12))}<div style="height:64px"></div></div>` });
+page('404.html', { title: 'Page not found | OutRed', noindex: true, body: `<div class="container"><div class="page-404" style="min-height:0;padding:64px 0 40px"><p class="big-num" aria-hidden="true">404</p><h1 style="font-size:1.6rem;margin:12px 0">This page does not exist</h1><p>The link may be old. Here are some games that do exist.</p><a href="/projects/" class="btn btn-primary">Browse all games</a></div>${grid(popular.slice(0, 12))}<div style="height:64px"></div></div>` });
 
 /* Old player address: send people to the page of the game they had open */
 const map = Object.fromEntries(games.map((g) => [g.root, g.slug]));
@@ -285,8 +285,8 @@ out('g/index.html', `<!DOCTYPE html>
 <script>
 var m=${JSON.stringify(map)},r='';
 try{r=localStorage.getItem('currentroot')||(localStorage.getItem('currentgame')||'').split('/')[3]||''}catch(e){}
-location.replace(Object.prototype.hasOwnProperty.call(m,r)?'/games/'+m[r]+'/':'/games/');
-</script><noscript><meta http-equiv="refresh" content="0;url=/games/"></noscript></head><body></body></html>
+location.replace(Object.prototype.hasOwnProperty.call(m,r)?'/projects/'+m[r]+'/':'/projects/');
+</script><noscript><meta http-equiv="refresh" content="0;url=/projects/"></noscript></head><body></body></html>
 `);
 
 /* Files for search engines */
@@ -302,5 +302,5 @@ out('assets/json/games.json', JSON.stringify(games.map((g) => ({ title: g.title,
 out('assets/json/manifest.json', JSON.stringify({ name: 'OutRed Games', short_name: 'OutRed', description: 'Free games that run in your browser.', start_url: '/', scope: '/', display: 'standalone', theme_color: '#0b0b12', background_color: '#0b0b12', icons: [192, 512].map((s) => ({ src: `/assets/img/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 1));
 
 /* Remove pages of games that are no longer listed */
-for (const dir of ['games', 'category']) for (const d of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) if (d.isDirectory() && !written.has(`${dir}/${d.name}/index.html`)) { fs.rmSync(path.join(ROOT, dir, d.name), { recursive: true }); console.log('removed old page', dir, d.name); }
+for (const dir of ['projects', 'category']) for (const d of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) if (d.isDirectory() && !written.has(`${dir}/${d.name}/index.html`)) { fs.rmSync(path.join(ROOT, dir, d.name), { recursive: true }); console.log('removed old page', dir, d.name); }
 console.log(`${N} games, ${cats.length} categories, ${urls.filter((u) => !u[3]).length} addresses in the sitemap, ${games.filter((g) => g.noindex).length} hidden from Google`);

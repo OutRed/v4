@@ -9,12 +9,15 @@ RewriteRule ^(.*)$ https://outred.org/$1 [R=301,L]
 
 # Old addresses
 RewriteRule ^index\.html$ / [R=301,L]
-RewriteRule ^games\.html$ /games/ [R=301,L]
-RewriteRule ^(apps|apps-load)(\.html)?$ /games/ [R=301,L]
+RewriteRule ^games\.html$ /projects/ [R=301,L]
+RewriteRule ^games/?$ /projects/ [R=301,L]
+RewriteRule ^games/index\.html$ /projects/ [R=301,L]
+RewriteRule ^games/([^/]+)(/.*)?$ /projects/$1/ [R=301,L]
+RewriteRule ^(apps|apps-load)(\.html)?$ /projects/ [R=301,L]
 RewriteRule ^g/load\.html$ /g/ [R=301,L]
 RewriteRule ^settings/language(\.html)?$ /settings/ [R=301,L]
 RewriteRule ^template\.html$ / [R=301,L]
-RewriteRule ^category/?$ /games/ [R=301,L]
+RewriteRule ^category/?$ /projects/ [R=301,L]
 
 # /about works the same as /about.html
 RewriteCond %{REQUEST_FILENAME} !-f
