@@ -1,6 +1,5 @@
 ErrorDocument 404 /404.html
 
-
 RewriteEngine On
 
 # One address for the site
@@ -19,8 +18,36 @@ RewriteRule ^settings/language(\.html)?$ /settings/ [R=301,L]
 RewriteRule ^template\.html$ / [R=301,L]
 RewriteRule ^category/?$ /projects/ [R=301,L]
 
+# MCP server for AI agents
+RewriteRule ^mcp/?$ mcp.php [L]
+
+# Markdown copy of a page when the visitor asks for text/markdown
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+RewriteRule ^((?:.+/)?)$ $1index.md [L]
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1.md -f
+RewriteRule ^(.+?)(?:\.html)?$ $1.md [L]
+
 # /about works the same as /about.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([^\.]+)$ $1.html [L]
+
+AddType 'text/markdown; charset=utf-8' .md
+AddCharset utf-8 .md .txt
+
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header append Vary Accept
+Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
+</FilesMatch>
+<FilesMatch "\.md$">
+Header append Vary Accept
+Header set X-Robots-Tag "noindex"
+</FilesMatch>
+<FilesMatch "^(server-card|ai-catalog)\.json$">
+Header set Access-Control-Allow-Origin "*"
+</FilesMatch>
+</IfModule>

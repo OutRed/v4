@@ -1,0 +1,54 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+ "name": "org.outred/games",
+ "title": "OutRed Games",
+ "version": "1.0.0",
+ "description": "Search the free browser games on OutRed and get their controls, tips and links.",
+ "websiteUrl": "https://outred.org/",
+ "icons": [
+  {
+   "src": "https://outred.org/assets/img/icon-192.png",
+   "mimeType": "image/png",
+   "sizes": [
+    "192x192"
+   ]
+  }
+ ],
+ "repository": {
+  "url": "https://github.com/OutRed/v4",
+  "source": "github"
+ },
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://outred.org/mcp",
+   "supportedProtocolVersions": [
+    "2026-07-28",
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26"
+   ]
+  }
+ ],
+ "protocolVersion": "2025-11-25",
+ "serverInfo": {
+  "name": "org.outred/games",
+  "title": "OutRed Games",
+  "version": "1.0.0"
+ },
+ "iconUrl": "https://outred.org/assets/img/icon-192.png",
+ "documentationUrl": "https://outred.org/llms.txt",
+ "transport": {
+  "type": "streamable-http",
+  "endpoint": "https://outred.org/mcp"
+ },
+ "capabilities": {
+  "tools": {}
+ },
+ "authentication": {
+  "required": false
+ },
+ "tools": [
+  "dynamic"
+ ]
+}

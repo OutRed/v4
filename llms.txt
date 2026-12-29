@@ -1,0 +1,69 @@
+# OutRed
+
+> OutRed (outred.org) is a free website with 278 games that run in the browser. There is nothing to download, no account and nothing to buy.
+
+Every game has its own page with a description, controls and a tip. Every page is also available as Markdown: send "Accept: text/markdown", or replace .html with .md (for folders, add index.md).
+
+## Main pages
+
+- [All games](https://outred.org/projects/index.md): the full list from A to Z
+- [About](https://outred.org/about.md): what OutRed is
+- [Contact](https://outred.org/contact.md): report a broken game or ask for a credit or removal. Email: outredgames@gmail.com
+- [Tab cloak](https://outred.org/settings/tabcloak.md): change the title and icon of a browser tab
+- [Panic key](https://outred.org/settings/panickey.md): one key that leaves the page
+
+## Categories
+
+- [2 Player Games](https://outred.org/category/2-player/index.md): 18 games
+- [Car and Racing Games](https://outred.org/category/driving/index.md): 22 games
+- [Shooting Games](https://outred.org/category/shooting/index.md): 26 games
+- [Platform Games](https://outred.org/category/platform/index.md): 31 games
+- [Puzzle Games](https://outred.org/category/puzzle/index.md): 65 games
+- [Arcade Games](https://outred.org/category/arcade/index.md): 67 games
+- [Sports Games](https://outred.org/category/sports/index.md): 15 games
+- [Strategy and Tower Defense Games](https://outred.org/category/strategy/index.md): 28 games
+- [Idle and Clicker Games](https://outred.org/category/idle/index.md): 17 games
+- [Multiplayer and .io Games](https://outred.org/category/io/index.md): 8 games
+- [Adventure Games](https://outred.org/category/adventure/index.md): 36 games
+- [Sandbox and Building Games](https://outred.org/category/sandbox/index.md): 22 games
+- [Horror Games](https://outred.org/category/horror/index.md): 9 games
+- [Action Games](https://outred.org/category/action/index.md): 27 games
+- [Funny and Weird Games](https://outred.org/category/funny/index.md): 33 games
+
+## Popular games
+
+- [Slope](https://outred.org/projects/slope/index.md): Rob Kay's ball rolls down an endless neon slope and speeds up the whole time. There is no brake.
+- [Retro Bowl](https://outred.org/projects/retro-bowl/index.md): New Star Games' love letter to 1980s football games.
+- [Drive Mad](https://outred.org/projects/drive-mad/index.md): A truck, two buttons and a hundred ways to flip over.
+- [BitLife](https://outred.org/projects/bitlife/index.md): A text life simulator.
+- [Cookie Clicker](https://outred.org/projects/cookie-clicker/index.md): Orteil's cookie game more or less invented a genre. Click a cookie, buy a grandma, and before long you are running time machines that bake.
+- [Subway Surfers](https://outred.org/projects/subway-surfers/index.md): Run from the inspector, switch tracks, jump trains and pick up coins until you slip.
+- [Moto X3M](https://outred.org/projects/moto-x3m/index.md): Madpuffers' stunt bike game has 22 levels full of saws, explosives and collapsing ramps.
+- [Basket Random](https://outred.org/projects/basket-random/index.md): Basketball with floppy players and one button each.
+- [OvO](https://outred.org/projects/ovo/index.md): A smooth stick figure platformer by Dedra Games made for people who like to go fast.
+- [Bloons TD 5](https://outred.org/projects/bloons-td-5/index.md): For many people this is the best Bloons.
+- [Geometry Dash (Scratch Version)](https://outred.org/projects/geometry-dash-scratch-version/index.md): Griffpatch's Scratch remake of Geometry Dash, including Stereo Madness. Your cube runs by itself and you jump in time with the music.
+- [Rooftop Snipers](https://outred.org/projects/rooftop-snipers/index.md): Two people on a roof, two buttons each. Knock the other one off. The recoil is as dangerous as the bullets.
+- [Fireboy and Watergirl: Forest Temple](https://outred.org/projects/fireboy-and-watergirl-forest-temple/index.md): The classic shared keyboard game.
+- [2048](https://outred.org/projects/2048/index.md): Gabriele Cirulli's number puzzle that took over the internet in 2014.
+- [Tunnel Rush](https://outred.org/projects/tunnel-rush/index.md): Speed through a spinning tunnel of bright colors and slip past walls and closing doors. It gets fast enough to make you lean in your chair.
+- [Vex 7](https://outred.org/projects/vex-7/index.md): Rockets, gravity tricks and larger levels. The movement is the smoothest of the bunch.
+- [Papa's Pizzeria](https://outred.org/projects/papas-pizzeria/index.md): The first Papa's game. Take the order, spread the toppings, watch the oven, then cut the slices straight. Customers judge every step.
+- [Friday Night Funkin'](https://outred.org/projects/friday-night-funkin/index.md): The rhythm game that revived Newgrounds.
+- [Temple Run 2](https://outred.org/projects/temple-run-2/index.md): Run along a mountain path with a giant ape behind you. Turn, slide, jump and ride a mine cart.
+- [Crossy Road](https://outred.org/projects/crossy-road/index.md): Why did the chicken cross the road? To beat your score.
+- [Idle Breakout](https://outred.org/projects/idle-breakout/index.md): Kodiqi's idle spin on brick breaking.
+- [Stick War](https://outred.org/projects/stick-war/index.md): Start with miners, train swordsmen, archers and giants, and tear down the enemy statue. You can also take control of any single unit.
+- [Basketball Stars](https://outred.org/projects/basketball-stars/index.md): One on one and two on two street ball by Madpuffers with big headed star players.
+- [BasketBros](https://outred.org/projects/basketbros/index.md): Fast street basketball from Blue Wizard Digital. Play a quick match, a tournament, two players on one keyboard, or join someone online.
+
+## For agents
+
+- [MCP server](https://outred.org/mcp): read only, no sign in, Streamable HTTP. Tools: search_games, get_game, list_categories
+- [Game data as JSON](https://outred.org/assets/json/agent-games.json): every game with its categories, controls and link
+
+## Optional
+
+- [Terms](https://outred.org/terms.md)
+- [Privacy](https://outred.org/privacy.md)
+- [Sitemap](https://outred.org/sitemap.xml)

@@ -7,7 +7,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const SITE = 'https://outred.org';
 const V = '5';                       // raise this whenever css or js changes
-const TODAY = '2026-12-28';          // date of the last content change, used in the sitemap
+const EMAIL = 'outredgames@gmail.com'; // public contact address
+const TODAY = '2026-12-29';          // date of the last content change, used in the sitemap
 const DISCORD = 'https://discord.gg/MUqwxXUHS7';
 const KEY = fs.readFileSync(path.join(HERE, 'indexnow-key.txt'), 'utf8').trim();
 
@@ -85,7 +86,7 @@ const I = {
   share: ic('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>'),
   x: ic('<path d="M18 6 6 18M6 6l12 12"/>', 16, 2.5),
 };
-const searchBox = (id) => `<form class="nav-search" action="/projects/" role="search"><button type="submit" aria-label="Search">${I.search}</button><input type="search" name="q" id="${id}" autocomplete="off" placeholder="Search ${N} games" aria-label="Search games"></form>`;
+const searchBox = (id) => `<form class="nav-search" action="/projects/" role="search"${id === 'nav-search' ? ' toolname="show_search_results" tooldescription="Show the OutRed games that match a search, on the page." toolautosubmit' : ''}><button type="submit" aria-label="Search">${I.search}</button><input type="search" name="q" id="${id}" autocomplete="off" placeholder="Search ${N} games" aria-label="Search games"${id === 'nav-search' ? ' toolparamdescription="Game name or topic, such as retro bowl or racing"' : ''}></form>`;
 const nav = (active) => `<a class="skip" href="#main">Skip to content</a>
 <header class="navbar"><div class="nav-inner">
 <a href="/" class="nav-logo" aria-label="OutRed home"><span class="out">Out</span><span class="red">Red</span></a>
@@ -99,13 +100,33 @@ const footer = `<footer class="footer"><div class="container"><div class="footer
 <div class="footer-brand"><a href="/" class="nav-logo"><span class="out">Out</span><span class="red">Red</span></a><p>${N} free games that run in your browser. Nothing to download and no account to make.</p></div>
 <div class="footer-col"><h2>Categories</h2>${cats.slice(0, 8).map((c) => `<a href="${c.url}">${c.name} Games</a>`).join('')}</div>
 <div class="footer-col"><h2>Popular</h2>${popular.slice(0, 8).map((g) => `<a href="${g.url}">${esc(g.title)}</a>`).join('')}</div>
-<div class="footer-col"><h2>OutRed</h2><a href="/projects/">All Games</a><a href="/settings/">Settings</a><a href="/settings/tabcloak.html">Tab Cloak</a><a href="/settings/panickey.html">Panic Key</a><a href="/chatroom.html">Chatroom</a><a href="/about.html">About and Contact</a><a href="/privacy.html">Privacy</a><a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">GitHub</a></div>
+<div class="footer-col"><h2>OutRed</h2><a href="/projects/">All Games</a><a href="/settings/">Settings</a><a href="/settings/tabcloak.html">Tab Cloak</a><a href="/settings/panickey.html">Panic Key</a><a href="/chatroom.html">Chatroom</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:${EMAIL}">Email</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">GitHub</a></div>
 </div><div class="footer-bottom"><p>&copy; 2026 outred.org. Games belong to their creators.</p></div></div></footer>`;
+
+/* Plain Markdown copy of a page, for AI agents that ask for text/markdown */
+function markdown(html, title, desc, url) {
+  const abs = (u) => (u[0] === '/' ? SITE + u : u);
+  let t = html.replace(/\n/g, ' ')
+    .replace(/<(svg|form|button|script)\b.*?<\/\1>/g, '').replace(/<nav class="(crumbs|settings-nav)".*?<\/nav>/g, '')
+    .replace(/<div class="settings-row".*?<div class="settings-row-info">/g, '')
+    .replace(/<a class="game-card" href="([^"]+)"[^>]*>.*?game-card-title">(.*?)<\/h\d>.*?<\/a>/g, (m, u, x) => `\n* [${x}](${abs(u)})`)
+    .replace(/<a class="top-game-item" href="([^"]+)"[^>]*>.*?top-game-title">(.*?)<\/span><\/a>/g, (m, u, x) => `\n* [${x}](${abs(u)})`)
+    .replace(/<a class="cat-chip[^"]*"[^>]*?href="([^"]+)"[^>]*>(.*?)<span class="cat-count">(\d+)<\/span><\/a>/g, (m, u, x, n) => `\n* [${x}](${abs(u)}) (${n} games)`)
+    .replace(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g, '\n* $1: $2')
+    .replace(/<a [^>]*?href="([^"]+)"[^>]*>(.*?)<\/a>/g, (m, u, x) => ` [${x.replace(/<[^>]+>/g, ' ').trim()}](${abs(u)}) `)
+    .replace(/<strong>(.*?)<\/strong>/g, '**$1**')
+    .replace(/<h([1-3])[^>]*>(.*?)<\/h\1>/g, (m, n, x) => `\n\n${'#'.repeat(n)} ${x}\n\n`).replace(/<\/(p|section|div|dl|aside)>/g, '\n\n')
+    .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+  t = t.split('\n').map((l) => l.replace(/\s+/g, ' ').replace(/ ([.,)])(?=\s|$)/g, '$1').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return `${desc ? `> ${desc}\n\n` : ''}${t}\n\nPage: ${url}\nMore about this site: ${SITE}/llms.txt\n`;
+}
 
 function page(p, { title, desc, body, active, noindex, ld, img, scripts = [], bodyAttr = '', preload = '' }) {
   const url = SITE + '/' + p.replace(/index\.html$/, '');
   if (title.length > 65) console.log('long title', title.length, title);
   if (desc && (desc.length > 165 || desc.length < 70)) console.log('description length', desc.length, p);
+  const md = p === '404.html' ? '' : '/' + p.replace(/\.html$/, '.md');
+  if (md) out(md.slice(1), markdown(body, title, desc, url));
   const og = SITE + (img || '/assets/og.jpg');
   out(p, `<!DOCTYPE html>
 <html lang="en">
@@ -117,7 +138,7 @@ ${desc ? `<meta name="description" content="${esc(desc)}">\n` : ''}${noindex ? '
 <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
 <script src="/js/tabcloak.js?v=${V}"></script>
-<link rel="manifest" href="/assets/json/manifest.json">
+${md ? `<link rel="alternate" type="text/markdown" href="${md}">\n` : ''}<link rel="manifest" href="/assets/json/manifest.json">
 <meta name="theme-color" content="#0b0b12">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 ${preload}<link rel="stylesheet" href="/css/style.css?v=${V}">
@@ -135,6 +156,7 @@ ${body}
 </main>
 ${footer}
 <script src="/js/core.js?v=${V}" defer></script>
+<script src="/js/webmcp.js?v=${V}" defer></script>
 ${scripts.map((s) => `<script src="/js/${s}?v=${V}" defer></script>\n`).join('')}</body>
 </html>
 `);
@@ -158,6 +180,9 @@ const cut = (s, n) => {
 };
 const urls = [];
 
+const EMAIL_LINK = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
+const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'OutRed', alternateName: 'outred.org', url: SITE + '/', description: 'OutRed is a free website for playing games in the browser, with no download and no account.', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/icon-512.png', width: 512, height: 512 }, sameAs: ['https://github.com/OutRed', DISCORD], email: EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: EMAIL, url: SITE + '/contact.html', availableLanguage: 'en' } };
+
 /* Home */
 const sections = ['2-player', 'driving', 'puzzle', 'platform', 'shooting', 'idle'];
 const used = new Set(popular.slice(0, 18));
@@ -172,7 +197,11 @@ urls.push([page('index.html', {
   title: 'OutRed: Free Online Games to Play in Your Browser',
   desc: `Play ${N} free games right in your browser. Slope, Retro Bowl, Drive Mad, 2 player games and more. No download and no sign up.`,
   active: '/',
-  ld: [{ '@type': 'WebSite', '@id': SITE + '/#site', name: 'OutRed', alternateName: 'outred.org', url: SITE + '/' }, { '@type': 'Organization', name: 'OutRed', url: SITE + '/', logo: SITE + '/assets/img/icon-512.png', sameAs: ['https://github.com/OutRed'] }],
+  ld: [
+    { '@type': 'WebSite', '@id': SITE + '/#site', name: 'OutRed', alternateName: 'outred.org', url: SITE + '/', description: `${N} free games that run in the browser.`, inLanguage: 'en', publisher: { '@id': SITE + '/#org' }, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: SITE + '/projects/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
+    ORG,
+    { '@type': 'FAQPage', '@id': SITE + '/#faq', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
+    { ...listLd(popular.slice(0, 18)), name: 'Popular games' }],
   body: `<section class="hero"><div class="hero-bg"></div><div class="hero-grid"></div><div class="container"><div class="hero-content">
 <h1>Free games, ready to play</h1>
 <p class="hero-sub">${N} free games that open right in your browser. Pick one and you are in.</p>
@@ -272,8 +301,10 @@ setPage('tabcloak.html', 'tabcloak', 'Tab Cloak', { title: 'Tab Cloak: Change Yo
 setPage('panickey.html', 'panickey', 'Panic Key', { title: 'Panic Key: Leave the Page With One Key | OutRed', desc: 'Set a panic key on OutRed. Press it on any page or in the middle of a game and the tab goes straight to the site you picked.', intro: 'Pick a key and a website. Press the key on any page, or in the middle of a game, and the tab goes there at once.', body: row('Your key', 'Choose one you do not use in games.', '<div style="display:flex;align-items:center;gap:12px"><kbd id="key-display" style="min-width:48px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-weight:700;text-align:center">None</kbd><button type="button" id="capture-key-btn" class="btn btn-secondary btn-sm">Set key</button></div>') + row('Where to go', 'Google opens if you leave this empty.', '<input type="text" inputmode="url" id="panic-url" class="settings-input" placeholder="https://google.com" aria-label="Website address" autocomplete="off">') + row('Quick choices', 'Click one to use it.', `<div style="display:flex;gap:10px;flex-wrap:wrap">${[['https://www.google.com', 'Google'], ['https://classroom.google.com', 'Google Classroom'], ['https://docs.google.com', 'Google Docs'], ['https://www.khanacademy.org', 'Khan Academy']].map(([u, t]) => `<button type="button" class="btn btn-secondary btn-sm" data-url="${u}">${t}</button>`).join('')}</div>`, true) + row('Turn it off', 'Removes the key and the address.', '<button type="button" id="panic-clear" class="btn btn-ghost btn-sm">Clear</button>'), after: '<p style="font-size:.84rem;color:var(--text-muted);margin-top:14px">A few games are hosted on other sites. Browsers do not let us hear key presses inside those, so click outside the game first.</p>' });
 
 /* Text pages */
-const textPage = (p, title, desc, h1, html) => urls.push([page(p, { title, desc, body: `<div class="container">${crumbs([['Home', '/'], [h1]])}<div class="page-head" style="padding-bottom:0"><h1>${h1}</h1></div><div class="game-text" style="padding-bottom:72px">${html}</div></div>` }), 0.3]);
-textPage('about.html', 'About and Contact | OutRed', 'What OutRed is, how to report a broken game, and how creators can ask for a game to be credited or removed.', 'About OutRed', `<p>OutRed is a free site with ${N} games you can play in a browser. It started as a small project on GitHub, and the code is still <a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">open for anyone to read</a>.</p><h2>Report a broken game</h2><p>Games break when a browser changes or another site goes away. Tell us which one on <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a> and we will fix it or take it down.</p><h2>For game creators</h2><p>Games on OutRed belong to the people who made them. If one is yours and you want a credit, a link or its removal, message us on Discord or <a href="https://github.com/OutRed/v4/issues" target="_blank" rel="noopener">open an issue on GitHub</a> with the name of the game.</p>`);
+const textPage = (p, title, desc, h1, html, type = 'WebPage') => urls.push([page(p, { title, desc, ld: [{ '@type': type, name: h1, url: `${SITE}/${p}`, description: desc, isPartOf: { '@type': 'WebSite', '@id': SITE + '/#site', name: 'OutRed', url: SITE + '/' }, ...(type === 'WebPage' ? {} : { mainEntity: ORG }) }, crumbLd([['Home', '/'], [h1]])], body: `<div class="container">${crumbs([['Home', '/'], [h1]])}<div class="page-head" style="padding-bottom:0"><h1>${h1}</h1></div><div class="game-text" style="padding-bottom:72px">${html}</div></div>` }), 0.3]);
+textPage('about.html', 'About OutRed | Free Browser Games', 'What OutRed is, what you can do on the site, and where to go when a game breaks or you have a question.', 'About OutRed', `<p>OutRed is a free site with ${N} games you can play in a browser. It started as a small project on GitHub, and the code is still <a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">open for anyone to read</a>.</p><h2>What you can do here</h2><p>Browse <a href="/projects/">all games</a>, pick a category, or change how your tab looks with the <a href="/settings/tabcloak.html">tab cloak</a>. There is nothing to buy.</p><h2>Get in touch</h2><p>To report a broken game or ask about a game you made, see the <a href="/contact.html">contact page</a>.</p>`, 'AboutPage');
+textPage('contact.html', 'Contact | OutRed', 'How to reach OutRed about a broken game, a credit or removal request from a creator, or anything else on the site.', 'Contact OutRed', `<p>Email us at ${EMAIL_LINK}.</p><h2>Report a broken game</h2><p>Games break when a browser changes or another site goes away. Tell us which one on <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a> or by email and we will fix it or take it down.</p><h2>For game creators</h2><p>If a game here is yours and you want a credit, a link or its removal, email us, message us on Discord or <a href="https://github.com/OutRed/v4/issues" target="_blank" rel="noopener">open an issue on GitHub</a>. Include the name of the game and a link that shows it is yours.</p><h2>Anything else</h2><p>Questions and ideas are welcome in the same places. GitHub issues are public, so use email for anything private.</p>`, 'ContactPage');
+textPage('terms.html', 'Terms of Use | OutRed', 'The simple rules for using OutRed: what you can expect from the site, who owns the games, and what we ask of you.', 'Terms of use', `<p>These terms apply when you use outred.org.</p><h2>Using the site</h2><p>OutRed is free. Please do not use it to break the law, attack the site, or get in the way of other people using it. If you are on a school or work network, its rules still apply to you.</p><h2>Who owns the games</h2><p>Games, names and artwork belong to their creators. OutRed does not claim to own them. Creators can ask for a credit or removal on the <a href="/contact.html">contact page</a>.</p><h2>No promises about uptime</h2><p>The site and its games are offered as they are. A game may stop working, change or be removed at any time, and saved progress can be lost.</p><h2>Other sites</h2><p>Some games and links load content from other companies. They have their own terms, and we do not control what they do.</p><h2>Privacy and changes</h2><p>Our <a href="/privacy.html">privacy page</a> explains what is stored. If these terms change, the new version will be posted here. Last updated December 29, 2026.</p>`);
 textPage('privacy.html', 'Privacy | OutRed', 'What OutRed stores in your browser, what Google Analytics collects, and what the games themselves may load.', 'Privacy', `<p>OutRed has no accounts, so we never ask for your name, email or password.</p><h2>Saved on your device</h2><p>Your theme, tab cloak, panic key and game saves stay in this browser. You can clear them from <a href="/settings/">Settings</a> or by clearing your browsing data.</p><h2>Visitor statistics</h2><p>We use Google Analytics to count visits and see which games are played. It uses cookies and collects things like your browser type, rough location and the pages you open. You can read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this data</a> or install <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">its opt out add on</a>.</p><h2>Inside the games</h2><p>Games are made by other people. Some load their own ads, statistics or online play from other companies, and those follow their own privacy rules.</p>`);
 page('chatroom.html', { title: 'Chatroom | OutRed', noindex: true, scripts: ['chat.js'], body: `<div class="container">${crumbs([['Home', '/'], ['Chatroom']])}<div class="page-head"><h1>Chatroom</h1><p>This is our Discord server, shown inside the page. It is not moderated by OutRed at all times, so you may see messages you do not like. <a href="${DISCORD}" target="_blank" rel="noopener" style="color:var(--accent)">Open it in Discord</a> instead if you prefer.</p></div><button type="button" class="btn btn-primary" id="enter-chat">Enter chat</button><div id="chat-box" style="height:min(720px,75vh);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden" hidden></div><div style="height:64px"></div></div>` });
 page('404.html', { title: 'Page not found | OutRed', noindex: true, body: `<div class="container"><div class="page-404" style="min-height:0;padding:64px 0 40px"><p class="big-num" aria-hidden="true">404</p><h1 style="font-size:1.6rem;margin:12px 0">This page does not exist</h1><p>The link may be old. Here are some games that do exist.</p><a href="/projects/" class="btn btn-primary">Browse all games</a></div>${grid(popular.slice(0, 12))}<div style="height:64px"></div></div>` });
@@ -296,8 +327,48 @@ out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.filter((u) => !u[3]).map(([u, , g]) => `<url><loc>${xml(u)}</loc><lastmod>${TODAY}</lastmod>${g ? `<image:image><image:loc>${xml(SITE + g.thumb)}</image:loc></image:image>` : ''}</url>`).join('\n')}
 </urlset>
 `);
-out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /g/assets/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+out('robots.txt', `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /g/assets/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 out(`${KEY}.txt`, KEY);
+
+/* Files for AI agents */
+out('assets/json/agent-games.json', JSON.stringify({ categories: cats.map((c) => ({ id: c.id, name: c.name, url: SITE + c.url, games: c.games.length })), games: games.map((g) => ({ slug: g.slug, title: g.title, url: SITE + g.url, categories: g.cats, about: g.about, controls: g.controls, tip: g.tip })) }));
+out('llms.txt', `# OutRed
+
+> OutRed (outred.org) is a free website with ${N} games that run in the browser. There is nothing to download, no account and nothing to buy.
+
+Every game has its own page with a description, controls and a tip. Every page is also available as Markdown: send "Accept: text/markdown", or replace .html with .md (for folders, add index.md).
+
+## Main pages
+
+- [All games](${SITE}/projects/index.md): the full list from A to Z
+- [About](${SITE}/about.md): what OutRed is
+- [Contact](${SITE}/contact.md): report a broken game or ask for a credit or removal. Email: ${EMAIL}
+- [Tab cloak](${SITE}/settings/tabcloak.md): change the title and icon of a browser tab
+- [Panic key](${SITE}/settings/panickey.md): one key that leaves the page
+
+## Categories
+
+${cats.map((c) => `- [${c.title}](${SITE}${c.url}index.md): ${c.games.length} games`).join('\n')}
+
+## Popular games
+
+${popular.map((g) => `- [${g.title}](${SITE}${g.url}index.md): ${cut(g.about, 140)}`).join('\n')}
+
+## For agents
+
+- [MCP server](${SITE}/mcp): read only, no sign in, Streamable HTTP. Tools: search_games, get_game, list_categories
+- [Game data as JSON](${SITE}/assets/json/agent-games.json): every game with its categories, controls and link
+
+## Optional
+
+- [Terms](${SITE}/terms.md)
+- [Privacy](${SITE}/privacy.md)
+- [Sitemap](${SITE}/sitemap.xml)
+`);
+const CARD = { $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json', name: 'org.outred/games', title: 'OutRed Games', version: '1.0.0', description: 'Search the free browser games on OutRed and get their controls, tips and links.', websiteUrl: SITE + '/', icons: [{ src: SITE + '/assets/img/icon-192.png', mimeType: 'image/png', sizes: ['192x192'] }], repository: { url: 'https://github.com/OutRed/v4', source: 'github' }, remotes: [{ type: 'streamable-http', url: SITE + '/mcp', supportedProtocolVersions: ['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26'] }] };
+// The first draft of server cards (SEP-1649) used other field names, so this file carries both.
+out('.well-known/mcp/server-card.json', JSON.stringify({ ...CARD, protocolVersion: '2025-11-25', serverInfo: { name: CARD.name, title: CARD.title, version: CARD.version }, iconUrl: SITE + '/assets/img/icon-192.png', documentationUrl: SITE + '/llms.txt', transport: { type: 'streamable-http', endpoint: SITE + '/mcp' }, capabilities: { tools: {} }, authentication: { required: false }, tools: ['dynamic'] }, null, 1));
+out('.well-known/ai-catalog.json', JSON.stringify({ specVersion: '1.0', entries: [{ identifier: 'urn:air:outred.org:mcp:games', type: 'application/mcp-server-card+json', data: CARD }] }, null, 1));
 out('assets/json/games.json', JSON.stringify(games.map((g) => ({ title: g.title, slug: g.slug, root: g.root, file: old[g.root].file, img: g.img, description: g.about, categories: g.cats })), null, 1));
 out('assets/json/manifest.json', JSON.stringify({ name: 'OutRed Games', short_name: 'OutRed', description: 'Free games that run in your browser.', start_url: '/', scope: '/', display: 'standalone', theme_color: '#0b0b12', background_color: '#0b0b12', icons: [192, 512].map((s) => ({ src: `/assets/img/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 1));
 
