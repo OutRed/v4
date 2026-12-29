@@ -1,10 +1,23 @@
-# hello skid, or person that wants to see how this works.
-
-# sets the 404 page as 404.html:
 ErrorDocument 404 /404.html
 
-# makes it so if a href sends it to a file without .html extension, it wont have 404 error:
+
 RewriteEngine On
+
+# One address for the site
+RewriteCond %{HTTP_HOST} ^www\.outred\.org$ [NC]
+RewriteRule ^(.*)$ https://outred.org/$1 [R=301,L]
+
+# Old addresses
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^games\.html$ /games/ [R=301,L]
+RewriteRule ^(apps|apps-load)(\.html)?$ /games/ [R=301,L]
+RewriteRule ^g/load\.html$ /g/ [R=301,L]
+RewriteRule ^settings/language(\.html)?$ /settings/ [R=301,L]
+RewriteRule ^template\.html$ / [R=301,L]
+RewriteRule ^category/?$ /games/ [R=301,L]
+
+# /about works the same as /about.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([^\.]+)$ $1.html [NC,L]
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^\.]+)$ $1.html [L]

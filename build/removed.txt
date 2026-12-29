@@ -1,0 +1,28 @@
+# folder | why it was taken off the site (game files are untouched)
+1v1space|Hosted on another site that now refuses it
+amazing-rope-police|Main data file missing from the server
+ducklife4|Main data file missing from the server
+elasticman|Main program file missing from the server
+georgeandtheprinter|Main data file missing from the server
+iceagebaby|Main data file missing from the server
+iceagebaby2|Main data file missing from the server
+nsresurgence|Loader file missing from the server
+shotinthedark|Loader file missing from the server
+win-the-whitehouse|Main data file missing from the server
+shellshockers|Hosted on another site that no longer exists
+starve|Hosted on another site that no longer exists
+surviv|Hosted on another site that no longer exists
+zombs-royale|Hosted on another site, game server is gone
+fake-virus|Fake ransomware page. Google can flag the whole domain as dangerous for this
+ruffle|A tool for running Flash files, not a game
+chill-radio|A radio page, not a game, and it is mostly empty
+glass-city|Unfinished test build of an empty street
+1v1lol|Its online files are gone, so it loads forever
+drift-hunters|Main data was on another site that deleted it
+smashkarts|Its online files are gone (404)
+Rocket-League|Stuck at 0 percent, main files missing
+bntts|Main data file missing, blank screen
+cnpingpong|Game files missing, blank screen
+minecraft-classic|Its online service is gone, blank screen
+ninja|Crashes on start, blank screen
+Dogeminer2|Never finishes loading

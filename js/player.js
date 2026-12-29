@@ -1,119 +1,73 @@
-/* ═══════════════════════════════════════════════════════════════
-   OutRed — player.js
-   Game player: load iframe, controls, related games
-═══════════════════════════════════════════════════════════════ */
-
+/* OutRed: player.js. Starts the game and runs the buttons under it. */
 'use strict';
 
+(() => {
+  const wrap = document.getElementById('player-wrap');
+  const start = document.getElementById('play-btn');
+  if (!wrap || !start) return;
+  const { src, title } = wrap.dataset;
+  let frame = null;
 
-document.addEventListener('DOMContentLoaded', async () => {
-  const iframe    = document.getElementById('game-iframe');
-  const titleEl   = document.getElementById('game-title');
-  const descEl    = document.getElementById('game-desc');
-  const wrap      = document.getElementById('player-wrap');
-
-  const src   = localStorage.getItem('currentgame');
-  const title = localStorage.getItem('currenttitle')       || 'Game';
-  const desc  = localStorage.getItem('currentdescription') || '';
-
-  // Guard: no game selected
-  if (!src) {
-    window.location.replace('/games.html');
-    return;
-  }
-
-  // Populate
-  if (iframe)  iframe.src           = src;
-  if (titleEl) titleEl.textContent  = title;
-  if (descEl)  descEl.textContent   = desc || 'No description available.';
-  document.title = `${title} — OutRed`;
-
-  // Fade in once game loads (hides the loading gif)
-  if (iframe) {
-    iframe.addEventListener('load', () => {
-      if (iframe.src && iframe.src !== 'about:blank') {
-        iframe.classList.add('loaded');
-      }
+  const play = () => {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.id = 'game-iframe';
+    frame.title = title;
+    frame.allow = 'fullscreen; autoplay; encrypted-media; gamepad; clipboard-write';
+    frame.allowFullscreen = true;
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-modals allow-downloads');
+    frame.addEventListener('load', () => {
+      frame.classList.add('loaded');
+      try { window.ORCloak.watchPanic(frame.contentWindow); } catch {}
+      frame.focus();
     });
-  }
-
-  // ── Controls ──────────────────────────────────────────────────
-  window.toggleFullscreen = function () {
-    if (document.fullscreenElement) {
-      document.exitFullscreen?.().catch(() => {});
-    } else {
-      wrap?.requestFullscreen?.().catch(() => {});
-    }
+    frame.src = src;
+    wrap.classList.add('playing');
+    wrap.appendChild(frame);
+    start.remove();
+    if (window.gtag) window.gtag('event', 'game_open', { game_title: title });
   };
+  start.addEventListener('click', play);
 
-  window.openNewTab = function () {
-    window.open(src, '_blank', 'noopener');
+  /* Full screen. iPhones have no full screen for page parts, so fill the window there. */
+  const btn = document.getElementById('fs-btn');
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || wrap.classList.contains('fill');
+  const fill = (on) => {
+    wrap.classList.toggle('fill', on);
+    document.body.classList.toggle('no-scroll', on);
+    sync();
   };
+  const sync = () => {
+    const full = isFull();
+    btn.setAttribute('aria-label', full ? 'Exit full screen' : 'Full screen');
+    if (full && frame) frame.focus();
+  };
+  const toggle = () => {
+    play();
+    if (wrap.classList.contains('fill')) return fill(false);
+    if (isFull()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    const go = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    if (!go) return fill(true);
+    try { Promise.resolve(go.call(wrap)).catch(() => fill(true)); } catch { fill(true); }
+  };
+  btn.addEventListener('click', toggle);
+  document.getElementById('fill-exit').addEventListener('click', () => fill(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('fill')) fill(false); });
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
 
-  window.shareGame = function () {
+  document.getElementById('tab-btn').addEventListener('click', () => window.open(src, '_blank', 'noopener'));
+
+  const share = document.getElementById('share-btn');
+  const label = share.querySelector('span');
+  const say = (text) => { label.textContent = text; setTimeout(() => { label.textContent = 'Share'; }, 1800); };
+  share.addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
     if (navigator.share) {
-      navigator.share({ title, url: window.location.href }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.getElementById('share-btn');
-        if (btn) {
-          const original = btn.innerHTML;
-          btn.innerHTML  = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-          setTimeout(() => { btn.innerHTML = original; }, 1600);
-        }
-      }).catch(() => {});
+      try { await navigator.share({ title: `Play ${title}`, url }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
     }
-  };
-
-  // Fullscreen change — update icon
-  document.addEventListener('fullscreenchange', () => {
-    const fsBtn = document.getElementById('fs-btn');
-    if (!fsBtn) return;
-    if (document.fullscreenElement) {
-      fsBtn.title     = 'Exit Fullscreen';
-      fsBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>`;
-    } else {
-      fsBtn.title     = 'Fullscreen';
-      fsBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
-    }
+    try { await navigator.clipboard.writeText(url); say('Copied'); }
+    catch { window.prompt('Copy this link', url); }
   });
-
-  // ── Related Games ─────────────────────────────────────────────
-  const relatedGrid = document.getElementById('related-grid');
-  if (relatedGrid && typeof GameLib !== 'undefined') {
-    try {
-      const games       = await GameLib.load();
-      const currentRoot = localStorage.getItem('currentroot') || '';
-      const others      = games.filter(g => g.root !== currentRoot);
-      const picks       = [...others].sort(() => Math.random() - 0.5).slice(0, 6);
-      relatedGrid.innerHTML = '';
-      picks.forEach(g => relatedGrid.appendChild(GameLib.createCard(g)));
-    } catch (e) {
-      relatedGrid.innerHTML = '';
-    }
-  }
-
-  // ── Sidebar top games ─────────────────────────────────────────
-  const sideList = document.getElementById('sidebar-game-list');
-  if (sideList && typeof GameLib !== 'undefined') {
-    try {
-      const games       = await GameLib.load();
-      const currentRoot = localStorage.getItem('currentroot') || '';
-      const picks       = games.filter(g => g.root !== currentRoot).slice(0, 6);
-      picks.forEach((g, i) => {
-        const item = document.createElement('div');
-        item.className = 'top-game-item';
-        item.innerHTML = `
-          <span class="top-game-rank">${i + 1}</span>
-          <img class="top-game-thumb"
-            src="/g/assets/${g.root}/${g.img}" alt="${g.title}"
-            onerror="this.onerror=null;this.src='/assets/img/no-img.jpg'"
-          />
-          <span class="top-game-title">${g.title}</span>
-        `;
-        item.addEventListener('click', () => GameLib.navigate(g));
-        sideList.appendChild(item);
-      });
-    } catch {}
-  }
-});
+})();

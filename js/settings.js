@@ -1,239 +1,121 @@
-/* ═══════════════════════════════════════════════════════════════
-   OutRed — settings.js
-   Handles all settings page interactions
-═══════════════════════════════════════════════════════════════ */
-
+/* OutRed: settings.js */
 'use strict';
 
-// Bind a setting toggle
-function bindToggle(id, settingKey, onChange) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.checked = OR.get(settingKey, false);
-  el.addEventListener('change', () => {
-    OR.set(settingKey, el.checked);
-    if (onChange) onChange(el.checked);
-  });
-}
+const $ = (id) => document.getElementById(id);
 
-// Bind a text input
-function bindInput(id, settingKey, onChange) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.value = OR.get(settingKey, '');
-  el.addEventListener('input', () => {
-    OR.set(settingKey, el.value.trim() || null);
-    if (onChange) onChange(el.value);
-  });
-}
-
-// Bind a select/radio
-function bindSelect(id, settingKey, onChange) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.value = OR.get(settingKey, el.value);
-  el.addEventListener('change', () => {
-    OR.set(settingKey, el.value);
-    if (onChange) onChange(el.value);
-  });
-}
-
-// Toast notification
-function toast(msg, type = 'info') {
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
   const t = document.createElement('div');
-  t.style.cssText = `
-    position:fixed; bottom:24px; right:24px; z-index:9999;
-    background:${type === 'success' ? 'var(--accent)' : 'var(--surface-3)'};
-    color:#fff; padding:12px 20px; border-radius:var(--radius);
-    font-size:0.875rem; font-weight:600;
-    box-shadow:var(--shadow-lg);
-    animation:slideInToast 0.25s ease;
-  `;
+  t.className = 'toast';
+  t.setAttribute('role', 'status');
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 2500);
+  setTimeout(() => t.remove(), 2600);
+}
+// Survives the page reload that Safari needs before it shows a new tab icon.
+try {
+  const later = sessionStorage.getItem('or_toast');
+  if (later) { sessionStorage.removeItem('or_toast'); toast(later); }
+} catch {}
+
+const page = document.body.dataset.settingsPage;
+
+if (page === 'general') {
+  $('clear-all-btn').addEventListener('click', () => {
+    if (!confirm('Reset all OutRed settings?')) return;
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('or_') || k === 'outred_theme')
+      .forEach((k) => localStorage.removeItem(k));
+    sessionStorage.setItem('or_toast', 'Settings reset.');
+    location.reload();
+  });
 }
 
-// Add toast animation to page
-const style = document.createElement('style');
-style.textContent = `@keyframes slideInToast { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }`;
-document.head.appendChild(style);
+if (page === 'appearance') {
+  const buttons = [...document.querySelectorAll('[data-theme-btn]')];
+  const mark = (theme) => buttons.forEach((b) => {
+    const on = b.dataset.themeBtn === theme;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  mark(localStorage.getItem('outred_theme') || 'dark');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const theme = b.dataset.themeBtn;
+    localStorage.setItem('outred_theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+    mark(theme);
+    toast('Theme applied.');
+  }));
+  const snow = $('snow-toggle');
+  snow.checked = OR.get('snow', false);
+  snow.addEventListener('change', () => {
+    OR.set('snow', snow.checked);
+    if (snow.checked) OR_startSnow(); else OR_stopSnow();
+  });
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-  const page = document.body.dataset.settingsPage;
+if (page === 'tabcloak') {
+  const title = $('cloak-title'), icon = $('cloak-favicon');
+  const isSafari = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  const save = (key, val) => { if (val) OR.set(key, val); else OR.del(key); };
+  const apply = (msg) => {
+    ORCloak.apply();
+    if (isSafari) { // Safari only picks up a new icon while a page is loading
+      sessionStorage.setItem('or_toast', msg);
+      location.reload();
+    } else toast(msg);
+  };
+  title.value = OR.get('cloak_title', '');
+  icon.value = OR.get('cloak_favicon', '');
 
-  /* ── General ─────────────────────────────────────────────── */
-  if (!page || page === 'general') {
-    // Nothing specific here yet
-  }
+  document.querySelectorAll('[data-cloak-title]').forEach((b) => b.addEventListener('click', () => {
+    title.value = b.dataset.cloakTitle;
+    icon.value = b.dataset.cloakIcon;
+    save('cloak_title', title.value);
+    save('cloak_favicon', icon.value);
+    apply(`Tab now looks like ${b.textContent.trim()}.`);
+  }));
+  title.addEventListener('input', () => { save('cloak_title', title.value.trim()); ORCloak.apply(); });
+  icon.addEventListener('change', () => { save('cloak_favicon', icon.value.trim()); apply('Tab icon updated.'); });
+  $('cloak-clear').addEventListener('click', () => {
+    save('cloak_title'); save('cloak_favicon');
+    title.value = icon.value = '';
+    apply('Tab cloak removed.');
+  });
+}
 
-  /* ── Appearance ──────────────────────────────────────────── */
-  if (page === 'appearance') {
-    // Theme selector — stored as plain string (no JSON) so every page can read it simply
-    const currentTheme = localStorage.getItem('outred_theme') || 'dark';
-    const themeButtons = document.querySelectorAll('[data-theme-btn]');
-    themeButtons.forEach(btn => {
-      if (btn.dataset.themeBtn === currentTheme) btn.classList.add('active');
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.themeBtn;
-        localStorage.setItem('outred_theme', t);        // plain string — no JSON
-        document.documentElement.setAttribute('data-theme', t);
-        themeButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        toast('Theme applied!', 'success');
-      });
-    });
+if (page === 'panickey') {
+  const shown = $('key-display'), btn = $('capture-key-btn'), url = $('panic-url');
+  const name = (k) => (k === ' ' ? 'Space' : k);
+  const refresh = () => {
+    const key = OR.get('panic_key', '');
+    shown.textContent = key ? name(key) : 'None';
+    btn.textContent = key ? 'Change key' : 'Set key';
+  };
+  refresh();
+  url.value = OR.get('panic_url', '');
 
-    // Snow toggle — start/stop live on this page and persist for all pages
-    bindToggle('snow-toggle', 'snow', (val) => {
-      if (val) {
-        if (typeof window.OR_startSnow === 'function') window.OR_startSnow();
-      } else {
-        if (typeof window.OR_stopSnow === 'function') window.OR_stopSnow();
-      }
-      toast(val ? 'Snow enabled!' : 'Snow disabled.', 'success');
-    });
-  }
+  btn.addEventListener('click', () => {
+    window.OR_capturing = true;
+    btn.textContent = 'Press any key';
+    btn.blur();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!window.OR_capturing || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+    e.preventDefault();
+    OR.set('panic_key', e.key);
+    refresh();
+    toast(`Panic key set to ${name(e.key)}.`);
+    setTimeout(() => { window.OR_capturing = false; }, 0);
+  });
 
-  /* ── Tab Cloak ───────────────────────────────────────────── */
-  if (page === 'tabcloak') {
-    const REAL_FAVICON = '/assets/favicon.png';
-
-    // Live-update the favicon element in the DOM immediately
-    // Cache-busting param forces browser to actually swap the icon
-    function setFavicon(url) {
-      let el = document.getElementById('favicon') || document.querySelector("link[rel*='icon']");
-      if (!el) {
-        el = document.createElement('link');
-        el.rel = 'shortcut icon';
-        el.id = 'favicon';
-        document.head.appendChild(el);
-      }
-      // Remove and re-add to force browser favicon refresh
-      const parent = el.parentNode;
-      parent.removeChild(el);
-      el.href = url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now();
-      parent.appendChild(el);
-    }
-
-    // Live-update the tab title immediately
-    function setTitle(title) {
-      document.title = title || 'OutRed';
-    }
-
-    const presets = [
-      { label: 'Google Classroom', title: 'Classroom', favicon: 'https://ssl.gstatic.com/classroom/favicon.png' },
-      { label: 'Google Docs',      title: 'Untitled document - Google Docs', favicon: 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico' },
-      { label: 'Khan Academy',     title: 'Khan Academy', favicon: 'https://cdn.kastatic.org/images/favicon.ico' },
-      { label: 'Quizlet',          title: 'Quizlet', favicon: 'https://quizlet.com/favicon.ico' },
-      { label: 'Duolingo',         title: 'Duolingo', favicon: 'https://d35aaqx5ub95lt.cloudfront.net/favicon.ico' },
-      { label: 'Wikipedia',        title: 'Wikipedia', favicon: 'https://www.wikipedia.org/static/favicon/wikipedia.ico' },
-    ];
-
-    const presetGrid = document.getElementById('cloak-presets');
-    if (presetGrid) {
-      presets.forEach(p => {
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-secondary btn-sm';
-        btn.style.cssText = 'display:flex;align-items:center;gap:8px;';
-        btn.innerHTML = `<img src="${p.favicon}" width="16" height="16" style="border-radius:3px;" onerror="this.style.display='none'"> ${p.label}`;
-        btn.addEventListener('click', () => {
-          OR.set('cloak_title',   p.title);
-          OR.set('cloak_favicon', p.favicon);
-          const ti = document.getElementById('cloak-title');
-          const fi = document.getElementById('cloak-favicon');
-          if (ti) ti.value = p.title;
-          if (fi) fi.value = p.favicon;
-          // Apply immediately to live tab
-          setFavicon(p.favicon);
-          setTitle(p.title);
-          toast(`Cloaked as ${p.label}!`, 'success');
-        });
-        presetGrid.appendChild(btn);
-      });
-    }
-
-    // Manual title input — apply live as user types
-    const titleInput = document.getElementById('cloak-title');
-    if (titleInput) {
-      titleInput.value = OR.get('cloak_title', '');
-      titleInput.addEventListener('input', () => {
-        const val = titleInput.value.trim();
-        OR.set('cloak_title', val || null);
-        setTitle(val || 'OutRed');
-      });
-    }
-
-    // Manual favicon input — apply live on change
-    const faviconInput = document.getElementById('cloak-favicon');
-    if (faviconInput) {
-      faviconInput.value = OR.get('cloak_favicon', '');
-      faviconInput.addEventListener('input', () => {
-        const val = faviconInput.value.trim();
-        OR.set('cloak_favicon', val || null);
-        setFavicon(val || REAL_FAVICON);
-      });
-    }
-
-    const clearBtn = document.getElementById('cloak-clear');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        OR.del('cloak_title');
-        OR.del('cloak_favicon');
-        if (titleInput)   titleInput.value = '';
-        if (faviconInput) faviconInput.value = '';
-        // Revert live tab back to real OutRed favicon and title
-        setFavicon(REAL_FAVICON);
-        setTitle('OutRed — Unblocked Games for School 2026');
-        toast('Tab cloak cleared.', 'info');
-      });
-    }
-  }
-
-  /* ── Panic Key ───────────────────────────────────────────── */
-  if (page === 'panickey') {
-    // Capture key press
-    const keyDisplay = document.getElementById('key-display');
-    const keyInput   = document.getElementById('panic-key-hidden');
-    const captureBtn = document.getElementById('capture-key-btn');
-
-    if (captureBtn && keyDisplay && keyInput) {
-      const currentKey = OR.get('panic_key', '');
-      keyDisplay.textContent = currentKey ? `"${currentKey}"` : 'None set';
-      if (keyInput) keyInput.value = currentKey;
-
-      let capturing = false;
-      captureBtn.addEventListener('click', () => {
-        capturing = true;
-        captureBtn.textContent = 'Press any key…';
-        captureBtn.classList.add('active');
-      });
-      document.addEventListener('keydown', (e) => {
-        if (!capturing) return;
-        e.preventDefault();
-        capturing = false;
-        OR.set('panic_key', e.key);
-        keyDisplay.textContent = `"${e.key}"`;
-        if (keyInput) keyInput.value = e.key;
-        captureBtn.textContent = 'Change Key';
-        captureBtn.classList.remove('active');
-        toast(`Panic key set to "${e.key}"`, 'success');
-      });
-    }
-
-    bindInput('panic-url', 'panic_url');
-
-    const clearBtn = document.getElementById('panic-clear');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        OR.del('panic_key');
-        OR.del('panic_url');
-        if (keyDisplay) keyDisplay.textContent = 'None set';
-        if (keyInput)   keyInput.value = '';
-        const urlEl = document.getElementById('panic-url');
-        if (urlEl)     urlEl.value = '';
-        toast('Panic key cleared.', 'info');
-      });
-    }
-  }
-});
+  const saveUrl = () => { const v = url.value.trim(); if (v) OR.set('panic_url', v); else OR.del('panic_url'); };
+  url.addEventListener('input', saveUrl);
+  document.querySelectorAll('[data-url]').forEach((b) => b.addEventListener('click', () => {
+    url.value = b.dataset.url; saveUrl(); toast('Redirect saved.');
+  }));
+  $('panic-clear').addEventListener('click', () => {
+    OR.del('panic_key'); OR.del('panic_url');
+    url.value = ''; refresh(); toast('Panic key removed.');
+  });
+}
