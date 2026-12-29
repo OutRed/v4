@@ -2,9 +2,11 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
-# One address for the site
-RewriteCond %{HTTP_HOST} ^www\.outred\.org$ [NC]
-RewriteRule ^(.*)$ https://outred.org/$1 [R=301,L]
+# One address per domain: www goes to the plain name. This also covers mirrors.
+# Mirrors need no rules of their own. Every page names outred.org as its canonical address.
+# Do not block mirrors in robots.txt or add noindex: search engines must be able to read the canonical.
+RewriteCond %{HTTP_HOST} ^www\.([a-z0-9.-]+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
 # Old addresses
 RewriteRule ^index\.html$ / [R=301,L]
