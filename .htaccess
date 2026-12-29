@@ -16,6 +16,8 @@ RewriteRule ^(apps|apps-load)(\.html)?$ /projects/ [R=301,L]
 RewriteRule ^g/load\.html$ /g/ [R=301,L]
 RewriteRule ^settings/language(\.html)?$ /settings/ [R=301,L]
 RewriteRule ^template\.html$ / [R=301,L]
+# The chatroom is closed for now, so this redirect is temporary
+RewriteRule ^chatroom(\.html|\.md)?/?$ / [R=302,L]
 RewriteRule ^category/?$ /projects/ [R=301,L]
 
 # MCP server for AI agents
@@ -39,6 +41,10 @@ AddType 'text/markdown; charset=utf-8' .md
 AddCharset utf-8 .md .txt
 
 <IfModule mod_headers.c>
+# Browsers check for a new version of a page on every visit
+<FilesMatch "\.(html|md|json|xml|txt)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
 <FilesMatch "\.html$">
 Header append Vary Accept
 Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
