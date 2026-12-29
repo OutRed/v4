@@ -42,3 +42,36 @@
     }
   } catch (e) {}
 })();
+
+/* ═══════════════════════════════════════════════════════════════
+   Google Analytics
+   Lives here because every page loads this file. Only runs on
+   outred.org, so mirrors and forks don't mix into the numbers.
+═══════════════════════════════════════════════════════════════ */
+(function () {
+  var GA_ID = 'G-B5MYT5J8LH';
+  if (!/^(www\.)?outred\.org$/.test(location.hostname)) return;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      // Older pages (e.g. /g/load.html) already include the tag — don't count twice
+      if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+
+      // Which game is being played (the player page is the same URL for all games)
+      if (/^\/g\/(index\.html)?$/.test(location.pathname)) {
+        var game = localStorage.getItem('currenttitle');
+        if (game) window.gtag('event', 'game_open', { game_title: game });
+      }
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    } catch (e) {}
+  });
+})();
