@@ -55,3 +55,24 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations?.()
     .then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
 }
+
+/* Browsers may still hold pages saved from the old site, because the server used to
+   send no caching rules. New pages load this file with ?v=, old ones without it. */
+(() => {
+  const src = document.currentScript?.src || '';
+  const once = (store, key) => {
+    try { if (store.getItem(key)) return false; store.setItem(key, '1'); return true; } catch { return false; }
+  };
+  if (!src.includes('?v=')) { // an old saved page: load the current one, once per tab and address
+    if (once(sessionStorage, 'fresh ' + location.pathname)) location.reload();
+    return;
+  }
+  addEventListener('load', () => setTimeout(() => {
+    let done; try { done = localStorage.getItem('outred_fresh'); } catch { return; }
+    if (done) return;
+    const old = ['/', '/index.html', '/games.html', '/apps.html', '/chatroom.html', '/settings/', '/settings/index.html',
+      '/settings/appearance.html', '/settings/tabcloak.html', '/settings/panickey.html', '/settings/language.html'];
+    Promise.all(old.map((u) => fetch(u, { cache: 'reload' })))
+      .then(() => localStorage.setItem('outred_fresh', '1')).catch(() => {});
+  }, 1500));
+})();

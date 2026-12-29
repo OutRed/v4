@@ -759,6 +759,11 @@ h3 { font-size: 1rem; font-weight: 600; }
 .settings-nav a.active {
   color: var(--accent); background: var(--accent-dim);
 }
+.settings-nav svg { flex-shrink: 0; }
+.settings-icon {
+  display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px;
+  color: var(--accent); background: var(--accent-dim); border-radius: var(--radius-sm);
+}
 .settings-nav-label {
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--text-dim);
