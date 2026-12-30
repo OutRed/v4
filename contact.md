@@ -6,7 +6,7 @@ Email us at [outredgames@gmail.com](mailto:outredgames@gmail.com).
 
 ## Report a broken game
 
-Games break when a browser changes or another site goes away. Tell us which one on [Discord](https://discord.gg/MUqwxXUHS7) or by email and we will fix it or take it down.
+Games break when a browser changes or another site goes away. Tell us which one on [Discord](https://discord.gg/QrsXnzbVKb) or by email and we will fix it or take it down.
 
 ## For game creators
 

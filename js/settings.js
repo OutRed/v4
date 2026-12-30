@@ -84,6 +84,40 @@ if (page === 'tabcloak') {
   });
 }
 
+if (page === 'blanktab') {
+  const url = $('blank-url');
+  const open = (address) => {
+    const win = window.open('about:blank', '_blank');
+    if (!win) { toast('Your browser blocked the new tab. Allow pop ups for this site and try again.'); return; }
+    const own = new URL(address).origin === location.origin;
+    const d = win.document;
+    win.__orBlank = own; // tells our own pages to keep the title, icon and panic key working
+    d.title = OR.get('cloak_title', '') || 'New tab';
+    d.documentElement.style.height = '100%';
+    d.body.style.cssText = 'margin:0;height:100%;overflow:hidden;background:#0b0b12';
+    const frame = d.createElement('iframe');
+    frame.style.cssText = 'display:block;border:0;width:100%;height:100%';
+    frame.title = 'Page';
+    frame.allow = 'fullscreen; autoplay; gamepad; clipboard-write; web-share';
+    frame.allowFullscreen = true;
+    frame.addEventListener('load', () => frame.focus());
+    frame.src = address;
+    d.body.appendChild(frame);
+  };
+  $('blank-open').addEventListener('click', () => open(location.origin + '/'));
+  $('blank-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    let v = url.value.trim();
+    if (!v) { url.focus(); return; }
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = 'https://' + v;
+    try {
+      const u = new URL(v);
+      if (!/^https?:$/.test(u.protocol)) throw 0;
+      open(u.href);
+    } catch { toast('That does not look like a website address.'); }
+  });
+}
+
 if (page === 'panickey') {
   const shown = $('key-display'), btn = $('capture-key-btn'), url = $('panic-url');
   const name = (k) => (k === ' ' ? 'Space' : k);

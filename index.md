@@ -134,7 +134,7 @@ Any modern browser will do. Games that use the keyboard need a laptop or Chromeb
 
 ## What if a game will not load?
 
-Give big games a minute the first time, then refresh the page. If it still does not start, tell us on [Discord](https://discord.gg/MUqwxXUHS7) and we will look at it.
+Give big games a minute the first time, then refresh the page. If it still does not start, tell us on [Discord](https://discord.gg/QrsXnzbVKb) and we will look at it.
 
 ## Will my progress be saved?
 

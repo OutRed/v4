@@ -5,6 +5,9 @@
   'use strict';
   var inGame = location.pathname.indexOf('/g/assets/') === 0;
   var realTitle = document.title;
+  // True when this page fills a tab opened from Settings > Blank Tab.
+  var inBlank = false;
+  try { inBlank = window !== window.top && window.parent === window.top && window.top.__orBlank === true; } catch (e) {}
 
   function read(key) {
     try {
@@ -37,6 +40,8 @@
 
   // Safari ignores edits to an existing icon link, so always swap in a new one.
   function setIcon(url) {
+    var document = inBlank ? window.top.document : window.document;
+    url = new URL(url, location.href).href;
     var old = document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]');
     for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
     var link = document.createElement('link');
@@ -51,8 +56,17 @@
   }
   function applyCloak(live) {
     var title = read('cloak_title'), icon = cloakIcon();
+    if (inBlank) { // the outer tab is the one people see
+      window.top.document.title = title || realTitle;
+      setIcon(icon || REAL_ICON);
+      return;
+    }
     if (title) document.title = title; else if (live) document.title = realTitle;
     if (icon) setIcon(icon); else if (live) setIcon(REAL_ICON);
+  }
+  if (inBlank) {
+    applyCloak(true);
+    window.top.ORCloak = { go: function (url) { setTimeout(function () { window.top.location.replace(url); }, 0); } };
   }
   if (window === window.top) {
     applyCloak(false);
@@ -90,16 +104,32 @@
 
   window.ORCloak = { apply: function () { applyCloak(true); }, watchPanic: watchPanic, safeUrl: safeUrl, go: go };
 
-  /* Google Analytics: outred.org only, so mirrors do not mix into the numbers. */
-  if (inGame || window !== window.top || location.hostname !== 'outred.org') return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-B5MYT5J8LH', { page_title: realTitle });
+  /* Google Analytics: outred.org and our own mirrors. Our server marks its pages with a
+     Server-Timing header (see .htaccess). Copies of the site hosted by other people
+     do not have it, so they stay out of the numbers. */
+  function ourMirror() {
+    try {
+      return location.protocol === 'https:' &&
+        performance.getEntriesByType('navigation')[0].serverTiming.some(function (t) { return t.name === 'outred'; });
+    } catch (e) { return false; }
+  }
+  if (inGame || (window !== window.top && !inBlank)) return;
+  var main = location.hostname === 'outred.org';
+  if (main) startCount();
   window.addEventListener('load', function () {
+    if (!main) {
+      if (!ourMirror()) return;
+      startCount();
+    }
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-B5MYT5J8LH';
     document.head.appendChild(s);
   });
+  function startCount() {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-B5MYT5J8LH', { page_title: realTitle });
+  }
 })();

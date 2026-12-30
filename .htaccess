@@ -48,6 +48,8 @@ AddCharset utf-8 .md .txt
 Header set Cache-Control "no-cache"
 </FilesMatch>
 <FilesMatch "\.html$">
+# Marks pages from our own server, so js/tabcloak.js counts visits on mirrors too
+Header set Server-Timing 'outred'
 Header append Vary Accept
 Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
 </FilesMatch>

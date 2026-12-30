@@ -27,18 +27,18 @@ This website offers games to play, unblockers, and much more.
 - https://outred.org
 - https://outreds.world
 - https://outred.fun
-- Join the [Discord server](https://discord.gg/89NGVfR7ja) for more free premium links.
+- Join the [Discord server](https://discord.gg/QrsXnzbVKb) for more free premium links.
   
 ## Contributing
 To contribute to this project, make a pull request and I will review it. If it works well with everything else in this repo, I will add it. Keep that in mind.
 
-## [Join the Discord Server](https://discord.gg/s8Z4tsExcd)
+## [Join the Discord Server](https://discord.gg/QrsXnzbVKb)
 
 If you have any feedback, please reach out to me [here](https://github.com/OutRed/outredgames/discussions/17). I are open to anything! My goal is to make this the best game website there is EVER.
 
 
 ## Add a Game
-If you would like to add a game, join the [Discord server](https://discord.gg/nZnaMtEEke) and drop a suggestion. We want to make this website contain everyones favorite games, so feel free to suggest!
+If you would like to add a game, join the [Discord server](https://discord.gg/QrsXnzbVKb) and drop a suggestion. We want to make this website contain everyones favorite games, so feel free to suggest!
 
 ## Contributors
 
