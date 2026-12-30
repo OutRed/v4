@@ -1,5 +1,7 @@
 > Play Papa's Burgeria free in your browser. Papa Louie leaves you in charge of the grill.
 
+[Daily challenge](https://outred.org/daily/) **Finish your first 3 days at work.**
+
 # Papa's Burgeria
 
 ## About Papa's Burgeria

@@ -1,5 +1,7 @@
 > Play Cut the Rope free in your browser. Om Nom wants candy and you have a finger.
 
+[Daily challenge](https://outred.org/daily/) **Get all 3 stars on 5 different levels.**
+
 # Cut the Rope
 
 ## About Cut the Rope

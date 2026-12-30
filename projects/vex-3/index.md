@@ -1,5 +1,7 @@
 > Play Vex 3 free in your browser. Stick figure parkour through spikes, saws and swinging blades.
 
+[Daily challenge](https://outred.org/daily/) **Finish Act 1 and Act 2.**
+
 # Vex 3
 
 ## About Vex 3

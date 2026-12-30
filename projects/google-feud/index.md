@@ -1,5 +1,7 @@
 > Play Google Feud free in your browser. Family Feud with Google's autocomplete as the survey.
 
+[Daily challenge](https://outred.org/daily/) **Guess 3 answers in one round.**
+
 # Google Feud
 
 ## About Google Feud

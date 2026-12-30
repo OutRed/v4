@@ -1,5 +1,7 @@
 > Play Flappy Bird free in your browser. A browser remake of Dong Nguyen's game, the one he took down because people could not stop.
 
+[Daily challenge](https://outred.org/daily/) **Score 10 or more.**
+
 # Flappy Bird
 
 ## About Flappy Bird

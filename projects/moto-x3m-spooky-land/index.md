@@ -1,5 +1,7 @@
 > Play Moto X3M Spooky Land free in your browser. Halloween levels with bones, pumpkins and a skeleton rider.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 levels.**
+
 # Moto X3M Spooky Land
 
 ## About Moto X3M Spooky Land

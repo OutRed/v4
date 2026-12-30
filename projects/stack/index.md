@@ -1,5 +1,7 @@
 > Play Stack free in your browser. Slabs slide in from the side and you drop them on the tower.
 
+[Daily challenge](https://outred.org/daily/) **Stack 25 blocks.**
+
 # Stack
 
 ## About Stack

@@ -1,5 +1,7 @@
 > Play Subway Surfers free in your browser. Run from the inspector, switch tracks, jump trains and pick up coins until you slip.
 
+[Daily challenge](https://outred.org/daily/) **Collect 200 coins in one run.**
+
 # Subway Surfers
 
 ## About Subway Surfers

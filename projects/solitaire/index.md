@@ -1,5 +1,7 @@
 > Play Solitaire free in your browser. Klondike Solitaire on green felt, just like the one on old Windows computers. Build each suit from ace to king.
 
+[Daily challenge](https://outred.org/daily/) **Win one game.**
+
 # Solitaire
 
 ## About Solitaire

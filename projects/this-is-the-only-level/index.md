@@ -1,5 +1,7 @@
 > Play This Is the Only Level free in your browser. One level, thirty stages. The room never changes but the rules do, and working out the new rule is the game.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 10 stages.**
+
 # This Is the Only Level
 
 ## About This Is the Only Level

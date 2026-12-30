@@ -1,5 +1,7 @@
 > Play Moto X3M Winter free in your browser. Snow, ice, candy canes and exploding presents. The snow levels are slippery on purpose.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 levels.**
+
 # Moto X3M Winter
 
 ## About Moto X3M Winter

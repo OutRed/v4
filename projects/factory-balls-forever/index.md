@@ -1,5 +1,7 @@
 > Play Factory Balls Forever free in your browser, with controls and tips. No download, no sign up and nothing to install.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 10 levels.**
+
 # Factory Balls Forever
 
 ## About Factory Balls Forever

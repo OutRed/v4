@@ -1,5 +1,7 @@
 > Play Big Tower Tiny Square free in your browser. Big Square stole your pineapple and took it to the top of a tower.
 
+[Daily challenge](https://outred.org/daily/) **Get through the first 10 rooms.**
+
 # Big Tower Tiny Square
 
 ## About Big Tower Tiny Square

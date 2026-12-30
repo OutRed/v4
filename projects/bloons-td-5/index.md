@@ -1,5 +1,7 @@
 > Play Bloons TD 5 free in your browser. For many people this is the best Bloons.
 
+[Daily challenge](https://outred.org/daily/) **Reach round 25 on any map.**
+
 # Bloons TD 5
 
 ## About Bloons TD 5

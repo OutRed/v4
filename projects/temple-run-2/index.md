@@ -1,5 +1,7 @@
 > Play Temple Run 2 free in your browser. Run along a mountain path with a giant ape behind you. Turn, slide, jump and ride a mine cart.
 
+[Daily challenge](https://outred.org/daily/) **Run 1,000 meters without falling.**
+
 # Temple Run 2
 
 ## About Temple Run 2

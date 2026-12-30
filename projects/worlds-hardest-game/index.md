@@ -1,5 +1,7 @@
 > Play World's Hardest Game free in your browser. A red square, blue circles and thirty levels that have been ending friendships since 2007.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 3 levels.**
+
 # World's Hardest Game
 
 ## About World's Hardest Game

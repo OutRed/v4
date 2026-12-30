@@ -1117,3 +1117,36 @@ h3 { font-size: 1rem; font-weight: 600; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
+
+/* Daily challenge */
+.daily-card { display: grid; grid-template-columns: 240px 1fr auto; gap: 24px; align-items: center; background: var(--surface); border: 1px solid var(--accent-border); border-radius: var(--radius-lg); padding: 18px; }
+.daily-card > img { width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; border-radius: var(--radius); background: var(--surface-2); }
+.daily-num { color: var(--accent); font-size: 0.8rem; font-weight: 700; }
+.daily-card h2 { font-size: 1.35rem; line-height: 1.25; margin: 4px 0 6px; }
+.daily-card p { color: var(--text-muted); }
+.daily-side { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 130px; }
+.daily-count { text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+.daily-count strong { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--text); }
+.daily-page .daily-card { grid-template-columns: minmax(0, 340px) 1fr; padding: 24px; }
+.daily-page .daily-card h2 { font-size: 1.8rem; }
+.daily-goal { font-size: 1.05rem; color: var(--text) !important; }
+.daily-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.daily-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0 36px; }
+.daily-stats .daily-count { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 8px; }
+.daily-stats .daily-count strong { font-size: 1.5rem; margin-bottom: 4px; }
+.daily-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin-bottom: 8px; font-size: 0.9rem; color: var(--text-muted); }
+.daily-row:hover { border-color: var(--border-hover); }
+.daily-row strong { flex: 1; color: var(--text); font-weight: 600; }
+.daily-row .on { color: var(--accent); font-weight: 600; }
+.daily-day { min-width: 24px; }
+.daily-box { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 14px; }
+.daily-box[hidden] { display: none; }
+.daily-box > div:first-child { flex: 1; min-width: 220px; }
+.daily-box p { font-size: 0.86rem; color: var(--text-muted); margin-top: 2px; }
+.daily-box .daily-btns { margin: 0; }
+@media (max-width: 768px) {
+  .daily-card, .daily-page .daily-card { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  .daily-side { flex-direction: row; justify-content: space-between; }
+  .daily-stats { grid-template-columns: 1fr 1fr; }
+}
+.daily-btns [hidden] { display: none; }

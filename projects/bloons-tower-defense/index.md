@@ -1,5 +1,7 @@
 > Play Bloons Tower Defense free in your browser. The 2007 Flash game that started it all.
 
+[Daily challenge](https://outred.org/daily/) **Reach round 15.**
+
 # Bloons Tower Defense
 
 ## About Bloons Tower Defense

@@ -1,5 +1,7 @@
 > Play Friday Night Funkin' free in your browser. The rhythm game that revived Newgrounds.
 
+[Daily challenge](https://outred.org/daily/) **Beat Week 1 on any difficulty.**
+
 # Friday Night Funkin'
 
 ## About Friday Night Funkin'

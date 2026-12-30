@@ -1,5 +1,7 @@
 > Play Champion Island free in your browser. Google's big Doodle for the Tokyo Olympics.
 
+[Daily challenge](https://outred.org/daily/) **Beat one of the sport champions.**
+
 # Champion Island
 
 ## About Champion Island

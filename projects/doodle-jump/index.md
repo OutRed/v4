@@ -1,5 +1,7 @@
 > Play Doodle Jump free in your browser. A small fan remake of the phone hit.
 
+[Daily challenge](https://outred.org/daily/) **Score 5,000 or more.**
+
 # Doodle Jump
 
 ## About Doodle Jump

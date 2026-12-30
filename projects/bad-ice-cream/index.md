@@ -1,5 +1,7 @@
 > Play Bad Ice Cream free in your browser. Nitrome's classic about an ice cream cone who collects fruit.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 levels.**
+
 # Bad Ice Cream
 
 ## About Bad Ice Cream

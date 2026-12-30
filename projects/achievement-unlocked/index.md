@@ -1,5 +1,7 @@
 > Play Achievement Unlocked free in your browser. A joke about how much we all love achievements.
 
+[Daily challenge](https://outred.org/daily/) **Unlock 50 achievements.**
+
 # Achievement Unlocked
 
 ## About Achievement Unlocked

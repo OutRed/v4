@@ -1,5 +1,7 @@
 > Play Retro Bowl free in your browser. New Star Games' love letter to 1980s football games.
 
+[Daily challenge](https://outred.org/daily/) **Win a game by 10 points or more.**
+
 # Retro Bowl
 
 ## About Retro Bowl

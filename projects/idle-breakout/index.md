@@ -1,5 +1,7 @@
 > Play Idle Breakout free in your browser. Kodiqi's idle spin on brick breaking.
 
+[Daily challenge](https://outred.org/daily/) **Reach level 20.**
+
 # Idle Breakout
 
 ## About Idle Breakout

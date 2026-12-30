@@ -1,5 +1,7 @@
 > Play Tunnel Rush free in your browser. Speed through a spinning tunnel of bright colors and slip past walls and closing doors.
 
+[Daily challenge](https://outred.org/daily/) **Stay alive for 60 seconds in one run.**
+
 # Tunnel Rush
 
 ## About Tunnel Rush

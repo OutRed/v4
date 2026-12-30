@@ -1,5 +1,7 @@
 > Play OvO free in your browser. A smooth stick figure platformer by Dedra Games made for people who like to go fast.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 8 levels.**
+
 # OvO
 
 ## About OvO

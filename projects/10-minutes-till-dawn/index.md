@@ -1,5 +1,7 @@
 > Play 10 Minutes Till Dawn free in your browser. A dark survival shooter by Flanne where monsters pour in from every side for ten minutes.
 
+[Daily challenge](https://outred.org/daily/) **Stay alive for 5 minutes.**
+
 # 10 Minutes Till Dawn
 
 ## About 10 Minutes Till Dawn

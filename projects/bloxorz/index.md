@@ -1,5 +1,7 @@
 > Play Bloxorz free in your browser. Roll a tall block across floating tiles and drop it into a square hole standing upright.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 stages.**
+
 # Bloxorz
 
 ## About Bloxorz

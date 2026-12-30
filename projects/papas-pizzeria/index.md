@@ -1,5 +1,7 @@
 > Play Papa's Pizzeria free in your browser. The first Papa's game. Take the order, spread the toppings, watch the oven, then cut the slices straight.
 
+[Daily challenge](https://outred.org/daily/) **Finish your first 3 days at work.**
+
 # Papa's Pizzeria
 
 ## About Papa's Pizzeria

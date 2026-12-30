@@ -1,5 +1,7 @@
 > Play Moto X3M free in your browser. Madpuffers' stunt bike game has 22 levels full of saws, explosives and collapsing ramps.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 levels.**
+
 # Moto X3M
 
 ## About Moto X3M

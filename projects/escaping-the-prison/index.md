@@ -1,5 +1,7 @@
 > Play Escaping the Prison free in your browser. The second Henry Stickmin game.
 
+[Daily challenge](https://outred.org/daily/) **Find one of the three ways out.**
+
 # Escaping the Prison
 
 ## About Escaping the Prison

@@ -1,5 +1,7 @@
 > Play Riddle School 2 free in your browser. Phil is back in class, the art is better and the escape takes a few more steps and a lot more items.
 
+[Daily challenge](https://outred.org/daily/) **Escape the school again.**
+
 # Riddle School 2
 
 ## About Riddle School 2

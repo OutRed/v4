@@ -6,7 +6,7 @@ OutRed has no accounts, so we never ask for your name, email or password.
 
 ## Saved on your device
 
-Your theme, tab cloak, panic key and game saves stay in this browser. You can clear them from [Settings](https://outred.org/settings/) or by clearing your browsing data.
+Your theme, tab cloak, panic key, daily challenge streak and game saves stay in this browser. You can clear them from [Settings](https://outred.org/settings/) or by clearing your browsing data.
 
 ## Visitor statistics
 

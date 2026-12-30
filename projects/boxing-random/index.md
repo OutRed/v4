@@ -1,5 +1,7 @@
 > Play Boxing Random free in your browser. One button each, two wobbly boxers and a new rule every round.
 
+[Daily challenge](https://outred.org/daily/) **Win a match and lose 2 rounds at most.**
+
 # Boxing Random
 
 ## About Boxing Random

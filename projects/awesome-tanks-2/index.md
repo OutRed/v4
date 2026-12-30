@@ -1,5 +1,7 @@
 > Play Awesome Tanks 2 free in your browser. Drive a chunky little tank through maze levels, blow up turrets and bricks, and grab the coins that spill out.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 3 levels.**
+
 # Awesome Tanks 2
 
 ## About Awesome Tanks 2

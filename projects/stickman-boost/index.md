@@ -1,5 +1,7 @@
 > Play Stickman Boost free in your browser. Run, wall jump and hit boost pads through levels of saws and spikes. Fast and tidy, with stars to go back for.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 levels.**
+
 # Stickman Boost
 
 ## About Stickman Boost

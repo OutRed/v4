@@ -1,5 +1,7 @@
 > Play Minesweeper free in your browser. The version you remember from an old Windows PC, grey tiles and all. Beginner, intermediate and expert boards.
 
+[Daily challenge](https://outred.org/daily/) **Clear one full board.**
+
 # Minesweeper
 
 ## About Minesweeper

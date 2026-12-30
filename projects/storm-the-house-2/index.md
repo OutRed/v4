@@ -1,5 +1,7 @@
 > Play Storm the House 2 free in your browser. Stick figures rush your house from the left and you shoot them.
 
+[Daily challenge](https://outred.org/daily/) **Make it to day 5.**
+
 # Storm the House 2
 
 ## About Storm the House 2

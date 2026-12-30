@@ -1,5 +1,7 @@
 > Play Boxhead 2Play free in your browser. Square heads versus zombies. Clear waves alone, team up on one keyboard, or fight each other.
 
+[Daily challenge](https://outred.org/daily/) **Clear the first 5 waves.**
+
 # Boxhead 2Play
 
 ## About Boxhead 2Play

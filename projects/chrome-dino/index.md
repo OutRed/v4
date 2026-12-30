@@ -1,5 +1,7 @@
 > Play Chrome Dino free in your browser. The dinosaur from Chrome's offline page, without needing to lose your internet.
 
+[Daily challenge](https://outred.org/daily/) **Score 500 or more.**
+
 # Chrome Dino
 
 ## About Chrome Dino

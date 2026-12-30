@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..');
 const SITE = 'https://outred.org';
-const V = '8';                       // raise this whenever css or js changes
+const V = '9';                       // raise this whenever css or js changes
 const EMAIL = 'outredgames@gmail.com'; // public contact address
-const TODAY = '2026-12-29';          // date of the last content change, used in the sitemap
+const TODAY = '2026-12-30';          // date of the last content change, used in the sitemap
 const DISCORD = 'https://discord.gg/QrsXnzbVKb';
 const KEY = fs.readFileSync(path.join(HERE, 'indexnow-key.txt'), 'utf8').trim();
 
@@ -50,6 +50,14 @@ const best = (list) => [...list].sort((a, b) => (rank.get(a) ?? 999) - (rank.get
 const cats = Object.entries(catInfo).map(([id, c]) => ({ id, ...c, url: `/category/${id}/`, games: games.filter((g) => g.cats.includes(id)) }));
 const catBy = Object.fromEntries(cats.map((c) => [c.id, c]));
 const N = games.length;
+const needsKeys = (g) => !/tap|swipe|touch|finger|phone/i.test(g.controls);
+const daily = rows('daily.txt').map(([slug, goal]) => {
+  const g = games.find((x) => x.slug === slug);
+  if (!g || g.noindex || !goal) throw new Error('daily.txt: check ' + slug);
+  return { g, goal };
+});
+const dailyAt = new Map(daily.map((d, i) => [d.g, i]));
+if (dailyAt.size !== daily.length) throw new Error('daily.txt: a game is listed twice');
 
 /* Pictures */
 if (process.argv.includes('--thumbs')) {
@@ -96,17 +104,17 @@ const searchBox = (id) => `<form class="nav-search" action="/projects/" role="se
 const nav = (active) => `<a class="skip" href="#main">Skip to content</a>
 <header class="navbar"><div class="nav-inner">
 <a href="/" class="nav-logo" aria-label="OutRed home"><span class="out">Out</span><span class="red">Red</span></a>
-<nav class="nav-links" aria-label="Main">${[['/projects/', 'All Games'], ['/category/2-player/', '2 Player'], ['/category/driving/', 'Driving'], ['/category/shooting/', 'Shooting']].map(([u, t]) => `<a href="${u}"${active === u ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+<nav class="nav-links" aria-label="Main">${[['/projects/', 'All Games'], ['/daily/', 'Daily'], ['/category/2-player/', '2 Player'], ['/category/driving/', 'Driving'], ['/category/shooting/', 'Shooting']].map(([u, t]) => `<a href="${u}"${active === u ? ' class="active" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 ${searchBox('nav-search')}
 <div class="nav-actions"><a href="/settings/" class="nav-btn" aria-label="Settings">${I.gear}</a><button class="nav-btn nav-hamburger" id="nav-menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button></div>
 </div>
-<div class="nav-drawer" id="nav-drawer" hidden>${searchBox('mobile-search')}<a href="/projects/">All Games</a>${cats.slice(0, 6).map((c) => `<a href="${c.url}">${c.name}</a>`).join('')}<a href="/settings/">Settings</a></div>
+<div class="nav-drawer" id="nav-drawer" hidden>${searchBox('mobile-search')}<a href="/projects/">All Games</a><a href="/daily/">Daily Challenge</a>${cats.slice(0, 6).map((c) => `<a href="${c.url}">${c.name}</a>`).join('')}<a href="/settings/">Settings</a></div>
 </header>`;
 const footer = `<footer class="footer"><div class="container"><div class="footer-grid">
 <div class="footer-brand"><a href="/" class="nav-logo"><span class="out">Out</span><span class="red">Red</span></a><p>${N} free games that run in your browser. Nothing to download and no account to make.</p></div>
 <div class="footer-col"><h2>Categories</h2>${cats.slice(0, 8).map((c) => `<a href="${c.url}">${c.name} Games</a>`).join('')}</div>
 <div class="footer-col"><h2>Popular</h2>${popular.slice(0, 8).map((g) => `<a href="${g.url}">${esc(g.title)}</a>`).join('')}</div>
-<div class="footer-col"><h2>OutRed</h2><a href="/projects/">All Games</a><a href="/settings/">Settings</a><a href="/settings/tabcloak.html">Tab Cloak</a><a href="/settings/panickey.html">Panic Key</a><a href="/settings/blanktab.html">Blank Tab</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:${EMAIL}">Email</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">GitHub</a></div>
+<div class="footer-col"><h2>OutRed</h2><a href="/projects/">All Games</a><a href="/daily/">Daily Challenge</a><a href="/settings/">Settings</a><a href="/settings/tabcloak.html">Tab Cloak</a><a href="/settings/panickey.html">Panic Key</a><a href="/settings/blanktab.html">Blank Tab</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:${EMAIL}">Email</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">GitHub</a></div>
 </div><div class="footer-bottom"><p>&copy; 2026 outred.org. Games belong to their creators.</p></div></div></footer>`;
 
 /* Plain Markdown copy of a page, for AI agents that ask for text/markdown */
@@ -202,7 +210,7 @@ const faq = [
 urls.push([page('index.html', {
   title: 'OutRed: Free Online Games to Play in Your Browser',
   desc: `Play ${N} free games right in your browser. Slope, Retro Bowl, Drive Mad, 2 player games and more. No download and no sign up.`,
-  active: '/',
+  active: '/', scripts: ['daily.js'],
   ld: [
     { '@type': 'WebSite', '@id': SITE + '/#site', name: 'OutRed', alternateName: 'outred.org', url: SITE + '/', description: `${N} free games that run in the browser.`, inLanguage: 'en', publisher: { '@id': SITE + '/#org' }, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: SITE + '/projects/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
     ORG,
@@ -215,6 +223,7 @@ urls.push([page('index.html', {
 </div></div></section>
 <div class="container">
 <div class="ad-slot ad-leaderboard" id="ad-home-top"></div>
+<section class="section" style="padding:0 0 44px" aria-label="Daily challenge"><div class="daily-card" id="daily-card"><img id="daily-img" src="/assets/og.jpg" alt="" width="480" height="300"><div><a href="/daily/" class="daily-num" id="daily-num">Daily challenge</a><h2 id="daily-title">A new game every day</h2><p id="daily-goal">Play the game of the day, beat its challenge and build a streak.</p></div><div class="daily-side"><div class="daily-count"><strong id="daily-streak">0</strong><span>day streak</span></div><a href="/daily/" class="btn btn-primary btn-sm" id="daily-play">${I.play} <span>Play now</span></a></div></div></section>
 <section class="section" style="padding-top:0"><div class="section-header"><h2 class="section-title">Popular games</h2><a href="/projects/" class="section-link">View all ${N}</a></div>${grid(popular.slice(0, 18), { eager: 6 })}</section>
 ${sections.map((id) => {
     const c = catBy[id];
@@ -228,6 +237,23 @@ ${sections.map((id) => {
 <p>There is also a <a href="/settings/tabcloak.html">tab cloak</a> that changes the name and icon of your tab, a <a href="/settings/panickey.html">panic key</a> that jumps to another site, and ten color <a href="/settings/appearance.html">themes</a>.</p>
 ${faq.map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join('\n')}</section>
 </div>` }), 1]);
+
+/* Daily challenge */
+{
+  const trail = [['Home', '/'], ['Daily Challenge']];
+  const stat = (id, word) => `<div class="daily-count"><strong id="${id}">0</strong><span>${word}</span></div>`;
+  out('assets/json/daily.json', JSON.stringify(daily.map(({ g, goal }) => ({ slug: g.slug, title: g.title, goal, ...(needsKeys(g) ? { keys: 1 } : {}) }))));
+  urls.push([page('daily/index.html', {
+    title: 'Daily Challenge: A New Free Game Every Day | OutRed', active: '/daily/', scripts: ['daily.js'], bodyAttr: ' data-daily="page"',
+    desc: 'Play the game of the day on OutRed, beat its challenge and keep your streak going. A new free browser game every day at midnight, with no sign up.',
+    ld: [crumbLd(trail)],
+    body: `<div class="container daily-page">${crumbs(trail)}<div class="page-head"><h1>Daily challenge</h1><p>One game and one goal, new every day at midnight.</p></div>
+<div class="daily-card" id="daily-card"><img id="daily-img" src="/assets/og.jpg" alt="" width="480" height="300"><div><span class="daily-num" id="daily-num">Today</span><h2 id="daily-title">The game of the day</h2><p class="daily-goal" id="daily-goal">Turn on JavaScript to see today\u2019s game, or pick one from the list below.</p><p id="daily-state" style="margin-top:8px;font-size:.9rem"></p><div class="daily-btns"><a href="/projects/" class="btn btn-primary" id="daily-play">${I.play} <span>Play</span></a><button type="button" class="btn btn-secondary" id="daily-share">${I.share} <span>Share</span></button></div></div></div>
+<div class="daily-stats">${stat('daily-streak', 'day streak')}${stat('daily-best', 'best streak')}${stat('daily-beat', 'challenges beaten')}<div class="daily-count"><strong id="daily-next">Midnight</strong><span>until the next game</span></div></div>
+<section id="daily-past-wrap" hidden><div class="section-header"><h2 class="section-title">Last 7 days</h2></div><div id="daily-past" style="margin-bottom:36px"></div></section>
+<div class="game-text"><h2>How it works</h2><p>Everybody gets the same game each day. Press play on its page and the day is added to your streak. Reach the goal and press the button that says you beat it. Nobody checks, so be honest.</p><h2>How do I keep my streak?</h2><p>Play the game of the day at least once before midnight on your own clock. Miss a day and the count goes back to zero, but your best streak stays.</p><h2>Where is my streak saved?</h2><p>In this browser only, so there is no account. Clearing your browsing data or using a private window will erase it, and another device starts from zero.</p></div>
+<section class="section" style="padding-top:44px"><div class="section-header"><h2 class="section-title">Games in the daily challenge</h2><a href="/projects/" class="section-link">All ${N} games</a></div>${grid(best(daily.map((d) => d.g)).slice(0, 18))}</section></div>` }), 0.9]);
+}
 
 /* All games */
 urls.push([page('projects/index.html', {
@@ -274,12 +300,13 @@ for (const g of games) {
   if (title.length > 60) title = `${g.title} | Play on OutRed`;
   if (title.length > 65) title = `${g.title} | OutRed`;
   const u = page(`projects/${g.slug}/index.html`, {
-    title, noindex: g.noindex, img: g.thumb, active: '', scripts: ['player.js'],
+    title, noindex: g.noindex, img: g.thumb, active: '', scripts: ['player.js', ...(dailyAt.has(g) ? ['daily.js'] : [])],
     desc: cut(`Play ${g.title} free in your browser. ${g.about}`, 160).length < 75 ? cut(`Play ${g.title} free in your browser, with controls and tips. No download, no sign up and nothing to install.`, 164) : cut(`Play ${g.title} free in your browser. ${g.about}`, 160),
     preload: `<link rel="preload" as="image" href="${g.thumb}" fetchpriority="high">\n`,
     ld: [crumbLd(trail), { '@type': ['VideoGame', 'WebApplication'], name: g.title, url: SITE + g.url, image: SITE + g.thumb, description: g.about, genre: g.cats.map((c) => catInfo[c].name), gamePlatform: 'Web browser', operatingSystem: 'Any', applicationCategory: 'GameApplication', playMode: g.cats.includes('2-player') || g.cats.includes('io') ? 'MultiPlayer' : 'SinglePlayer', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }],
     body: `<div class="container">${crumbs(trail)}
-<div class="player-layout"><div class="player-main">
+<div class="player-layout"><div class="player-main">${dailyAt.has(g) ? `
+<div class="daily-box" id="daily-box" data-i="${dailyAt.get(g)}" data-len="${daily.length}" hidden><div><a href="/daily/" class="daily-num" id="daily-num">Daily challenge</a><div><strong>${esc(daily[dailyAt.get(g)].goal)}</strong></div><p id="daily-state" role="status"></p></div><div class="daily-btns"><button type="button" class="btn btn-primary btn-sm" id="daily-done" hidden>I beat it</button><button type="button" class="btn btn-secondary btn-sm" id="daily-share" hidden>${I.share} <span>Share</span></button></div></div>` : ''}
 <div id="player-wrap" data-src="${esc(g.src)}" data-title="${esc(g.title)}"><button type="button" class="poster" id="play-btn" aria-label="Play ${esc(g.title)}"><img src="${g.thumb}" alt="" width="480" height="300"><span class="poster-mid"><img src="${g.thumb}" alt="${esc(g.title)} game" width="480" height="300"><span class="btn btn-primary">${I.play} Play now</span></span></button><button type="button" id="fill-exit">Close</button></div>
 <div class="player-bar"><div class="player-title-wrap"><h1>${esc(g.title)}</h1></div><div class="player-btns"><button type="button" class="btn btn-secondary btn-sm" id="fs-btn" aria-label="Full screen">${I.full} Full screen</button><button type="button" class="btn btn-secondary btn-sm" id="tab-btn">${I.tab} New tab</button><button type="button" class="btn btn-secondary btn-sm" id="share-btn">${I.share} <span>Share</span></button></div></div>
 <div class="ad-slot ad-full-banner" id="ad-game"></div>
@@ -299,7 +326,7 @@ const setNav = (cur) => `<nav class="settings-nav" aria-label="Settings"><div cl
 const row = (t, d, c, col) => `<div class="settings-row"${col ? ' style="flex-direction:column;align-items:flex-start"' : ''}><div class="settings-row-info"><h2 style="font-size:.95rem">${t}</h2><p>${d}</p></div>${c}</div>`;
 const setPage = (file, id, name, o) => urls.push([page(`settings/${file}`, { title: o.title, desc: o.desc, active: '', noindex: o.noindex, scripts: ['settings.js'], bodyAttr: ` data-settings-page="${id}"`, body: `<div class="container settings-page"><div class="settings-layout">${setNav(name)}<div><div class="settings-card"><div class="settings-card-header"><h1 style="font-size:1.3rem;letter-spacing:0">${name}</h1><p>${o.intro}</p></div><div class="settings-body">${o.body}</div></div>${o.after || ''}</div></div></div>` }), 0.4, null, o.noindex]);
 const linkCard = (i, u, t, d) => `<a href="${u}" class="settings-card" style="padding:20px"${u[0] === 'h' ? ' target="_blank" rel="noopener"' : ''}><span class="settings-icon">${i}</span><strong>${t}</strong><p style="font-size:.84rem;color:var(--text-muted);margin-top:4px">${d}</p></a>`;
-setPage('index.html', 'general', 'General', { title: 'Settings | OutRed', noindex: true, intro: 'Everything is saved in this browser only.', body: row('Reset everything', 'Clears your tab cloak, panic key, theme and snow. Game saves are not touched.', '<button type="button" class="btn btn-ghost btn-sm" id="clear-all-btn">Reset all</button>'), after: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(200px,40%),1fr));gap:14px;margin-top:20px">${linkCard(I.window, '/settings/tabcloak.html', 'Tab Cloak', 'Change the name and icon of this tab.')}${linkCard(I.bolt, '/settings/panickey.html', 'Panic Key', 'One key that takes you to another site.')}${linkCard(I.blank, '/settings/blanktab.html', 'Blank Tab', 'Open OutRed in an about:blank tab.')}${linkCard(I.palette, '/settings/appearance.html', 'Appearance', 'Ten themes, and snow if you want it.')}${linkCard(I.chat, DISCORD, 'Discord', 'Join the community server.')}</div>` });
+setPage('index.html', 'general', 'General', { title: 'Settings | OutRed', noindex: true, intro: 'Everything is saved in this browser only.', body: row('Reset everything', 'Clears your tab cloak, panic key, theme and snow. Game saves and your daily streak are not touched.', '<button type="button" class="btn btn-ghost btn-sm" id="clear-all-btn">Reset all</button>'), after: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(200px,40%),1fr));gap:14px;margin-top:20px">${linkCard(I.window, '/settings/tabcloak.html', 'Tab Cloak', 'Change the name and icon of this tab.')}${linkCard(I.bolt, '/settings/panickey.html', 'Panic Key', 'One key that takes you to another site.')}${linkCard(I.blank, '/settings/blanktab.html', 'Blank Tab', 'Open OutRed in an about:blank tab.')}${linkCard(I.palette, '/settings/appearance.html', 'Appearance', 'Ten themes, and snow if you want it.')}${linkCard(I.chat, DISCORD, 'Discord', 'Join the community server.')}</div>` });
 const themes = [['dark', 'Dark', '#0b0b12', '#e63946'], ['amoled', 'AMOLED Black', '#000', '#222'], ['midnight', 'Midnight', '#04040e', '#202055'], ['dim', 'Dim', '#1c1c2e', '#404075'], ['light', 'Light', '#fff', '#c8c8dc'], ['ocean', 'Ocean', '#020d1c', '#3b9eff'], ['forest', 'Forest', '#020e08', '#22c55e'], ['purple', 'Purple', '#07040f', '#a855f7'], ['sunset', 'Sunset', '#0f0600', '#f97316'], ['rose', 'Rose', '#0f0208', '#f43f8e']];
 setPage('appearance.html', 'appearance', 'Appearance', { title: 'Themes and Appearance | OutRed Settings', noindex: true, intro: 'Choose how OutRed looks on this device.', body: row('Theme', 'Saved for every page.', `<div class="theme-grid">${themes.map(([id, n, a, b]) => `<button type="button" class="theme-btn" data-theme-btn="${id}"><span class="theme-swatch" style="background:linear-gradient(135deg,${a} 50%,${b} 50%);border:1px solid var(--border-hover)"></span>${n}</button>`).join('')}</div>`, true) + row('Snow', 'Snowflakes drift down every page.', '<label class="toggle"><input type="checkbox" id="snow-toggle" aria-label="Snow"><span class="toggle-track"></span></label>') });
 const cloaks = [['Google Classroom', 'Classroom', 'classroom'], ['Google Docs', 'Untitled document - Google Docs', 'docs'], ['Khan Academy', 'Khan Academy', 'khan'], ['Quizlet', 'Quizlet', 'quizlet'], ['Duolingo', 'Duolingo', 'duolingo'], ['Wikipedia', 'Wikipedia', 'wikipedia']];
@@ -312,7 +339,7 @@ const textPage = (p, title, desc, h1, html, type = 'WebPage') => urls.push([page
 textPage('about.html', 'About OutRed | Free Browser Games', 'What OutRed is, what you can do on the site, and where to go when a game breaks or you have a question.', 'About OutRed', `<p>OutRed is a free site with ${N} games you can play in a browser. It started as a small project on GitHub, and the code is still <a href="https://github.com/OutRed/v4" target="_blank" rel="noopener">open for anyone to read</a>.</p><h2>What you can do here</h2><p>Browse <a href="/projects/">all games</a>, pick a category, or change how your tab looks with the <a href="/settings/tabcloak.html">tab cloak</a>. There is nothing to buy.</p><h2>Get in touch</h2><p>To report a broken game or ask about a game you made, see the <a href="/contact.html">contact page</a>.</p>`, 'AboutPage');
 textPage('contact.html', 'Contact | OutRed', 'How to reach OutRed about a broken game, a credit or removal request from a creator, or anything else on the site.', 'Contact OutRed', `<p>Email us at ${EMAIL_LINK}.</p><h2>Report a broken game</h2><p>Games break when a browser changes or another site goes away. Tell us which one on <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a> or by email and we will fix it or take it down.</p><h2>For game creators</h2><p>If a game here is yours and you want a credit, a link or its removal, email us, message us on Discord or <a href="https://github.com/OutRed/v4/issues" target="_blank" rel="noopener">open an issue on GitHub</a>. Include the name of the game and a link that shows it is yours.</p><h2>Anything else</h2><p>Questions and ideas are welcome in the same places. GitHub issues are public, so use email for anything private.</p>`, 'ContactPage');
 textPage('terms.html', 'Terms of Use | OutRed', 'The simple rules for using OutRed: what you can expect from the site, who owns the games, and what we ask of you.', 'Terms of use', `<p>These terms apply when you use outred.org.</p><h2>Using the site</h2><p>OutRed is free. Please do not use it to break the law, attack the site, or get in the way of other people using it. If you are on a school or work network, its rules still apply to you.</p><h2>Who owns the games</h2><p>Games, names and artwork belong to their creators. OutRed does not claim to own them. Creators can ask for a credit or removal on the <a href="/contact.html">contact page</a>.</p><h2>No promises about uptime</h2><p>The site and its games are offered as they are. A game may stop working, change or be removed at any time, and saved progress can be lost.</p><h2>Other sites</h2><p>Some games and links load content from other companies. They have their own terms, and we do not control what they do.</p><h2>Privacy and changes</h2><p>Our <a href="/privacy.html">privacy page</a> explains what is stored. If these terms change, the new version will be posted here. Last updated December 29, 2026.</p>`);
-textPage('privacy.html', 'Privacy | OutRed', 'What OutRed stores in your browser, what Google Analytics collects, and what the games themselves may load.', 'Privacy', `<p>OutRed has no accounts, so we never ask for your name, email or password.</p><h2>Saved on your device</h2><p>Your theme, tab cloak, panic key and game saves stay in this browser. You can clear them from <a href="/settings/">Settings</a> or by clearing your browsing data.</p><h2>Visitor statistics</h2><p>We use Google Analytics to count visits and see which games are played. It uses cookies and collects things like your browser type, rough location and the pages you open. You can read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this data</a> or install <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">its opt out add on</a>.</p><h2>Inside the games</h2><p>Games are made by other people. Some load their own ads, statistics or online play from other companies, and those follow their own privacy rules.</p>`);
+textPage('privacy.html', 'Privacy | OutRed', 'What OutRed stores in your browser, what Google Analytics collects, and what the games themselves may load.', 'Privacy', `<p>OutRed has no accounts, so we never ask for your name, email or password.</p><h2>Saved on your device</h2><p>Your theme, tab cloak, panic key, daily challenge streak and game saves stay in this browser. You can clear them from <a href="/settings/">Settings</a> or by clearing your browsing data.</p><h2>Visitor statistics</h2><p>We use Google Analytics to count visits and see which games are played. It uses cookies and collects things like your browser type, rough location and the pages you open. You can read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this data</a> or install <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">its opt out add on</a>.</p><h2>Inside the games</h2><p>Games are made by other people. Some load their own ads, statistics or online play from other companies, and those follow their own privacy rules.</p>`);
 page('404.html', { title: 'Page not found | OutRed', noindex: true, body: `<div class="container"><div class="page-404" style="min-height:0;padding:64px 0 40px"><p class="big-num" aria-hidden="true">404</p><h1 style="font-size:1.6rem;margin:12px 0">This page does not exist</h1><p>The link may be old. Here are some games that do exist.</p><a href="/projects/" class="btn btn-primary">Browse all games</a></div>${grid(popular.slice(0, 12))}<div style="height:64px"></div></div>` });
 
 /* Old player address: send people to the page of the game they had open */
@@ -347,6 +374,7 @@ Every game has its own page with a description, controls and a tip. Every page i
 ## Main pages
 
 - [All games](${SITE}/projects/index.md): the full list from A to Z
+- [Daily challenge](${SITE}/daily/index.md): one game and one goal, new every day
 - [About](${SITE}/about.md): what OutRed is
 - [Contact](${SITE}/contact.md): report a broken game or ask for a credit or removal. Email: ${EMAIL}
 - [Tab cloak](${SITE}/settings/tabcloak.md): change the title and icon of a browser tab

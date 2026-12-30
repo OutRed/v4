@@ -6,6 +6,16 @@
 
 [Browse all games](https://outred.org/projects/) [2 player games](https://outred.org/category/2-player/)
 
+[Daily challenge](https://outred.org/daily/)
+
+## A new game every day
+
+Play the game of the day, beat its challenge and build a streak.
+
+0 day streak
+
+[Play now](https://outred.org/daily/)
+
 ## Popular games
 
 [View all 278](https://outred.org/projects/)

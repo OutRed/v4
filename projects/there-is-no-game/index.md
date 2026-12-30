@@ -1,5 +1,7 @@
 > Play There Is No Game free in your browser. There is no game here. The narrator is very clear about it and would like you to leave. Do not leave.
 
+[Daily challenge](https://outred.org/daily/) **Reach the end of the game that is not a game.**
+
 # There Is No Game
 
 ## About There Is No Game

@@ -1,5 +1,7 @@
 > Play Basket Random free in your browser. Basketball with floppy players and one button each.
 
+[Daily challenge](https://outred.org/daily/) **Win a match and let the other side score 2 points at most.**
+
 # Basket Random
 
 ## About Basket Random

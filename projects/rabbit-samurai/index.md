@@ -1,5 +1,7 @@
 > Play Rabbit Samurai free in your browser. A rabbit with a rope swings through the forest collecting carrots and rescuing baby rabbits.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 levels.**
+
 # Rabbit Samurai
 
 ## About Rabbit Samurai

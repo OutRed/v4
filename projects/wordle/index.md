@@ -1,5 +1,7 @@
 > Play WORDLE+ free in your browser. Guess the five letter word in six tries.
 
+[Daily challenge](https://outred.org/daily/) **Solve a word in 4 guesses or fewer.**
+
 # WORDLE+
 
 ## About WORDLE+

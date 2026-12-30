@@ -1,5 +1,7 @@
 > Play World's Hardest Game 2 free in your browser. Fifty more levels from Snubby Land, with new patterns and less sympathy.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 3 levels.**
+
 # World's Hardest Game 2
 
 ## About World's Hardest Game 2

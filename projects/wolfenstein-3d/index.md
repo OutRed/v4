@@ -1,5 +1,7 @@
 > Play Wolfenstein 3D free in your browser. The 1992 id Software shooter that set the rules for everything after it, running in a browser.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first floor.**
+
 # Wolfenstein 3D
 
 ## About Wolfenstein 3D

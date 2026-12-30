@@ -1,5 +1,7 @@
 > Play Riddle School free in your browser. Phil Eggtree is bored in class and wants out.
 
+[Daily challenge](https://outred.org/daily/) **Escape the school.**
+
 # Riddle School
 
 ## About Riddle School

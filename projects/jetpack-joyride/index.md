@@ -1,5 +1,7 @@
 > Play Jetpack Joyride free in your browser. Barry steals a jetpack powered by machine guns and leaves the lab in a hurry.
 
+[Daily challenge](https://outred.org/daily/) **Fly 1,000 meters in one run.**
+
 # Jetpack Joyride
 
 ## About Jetpack Joyride

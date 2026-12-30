@@ -1,5 +1,7 @@
 > Play A Dance of Fire and Ice free in your browser. A rhythm game with one button.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first world.**
+
 # A Dance of Fire and Ice
 
 ## About A Dance of Fire and Ice

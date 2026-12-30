@@ -1,5 +1,7 @@
 > Play Baldi's Basics free in your browser. It looks like a bad 1990s school game, on purpose.
 
+[Daily challenge](https://outred.org/daily/) **Collect 3 notebooks.**
+
 # Baldi's Basics
 
 ## About Baldi's Basics

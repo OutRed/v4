@@ -1,5 +1,7 @@
 > Play 2048 free in your browser. Gabriele Cirulli's number puzzle that took over the internet in 2014.
 
+[Daily challenge](https://outred.org/daily/) **Make a 512 tile.**
+
 # 2048
 
 ## About 2048

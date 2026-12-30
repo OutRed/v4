@@ -1,5 +1,7 @@
 > Play Duck Life free in your browser. Your farm is ruined and one duck has to win it back.
 
+[Daily challenge](https://outred.org/daily/) **Win your first race.**
+
 # Duck Life
 
 ## About Duck Life

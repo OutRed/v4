@@ -1,5 +1,7 @@
 > Play Sort the Court! free in your browser. You are a monarch and a line of odd people want answers. Each yes or no changes your gold, population and happiness.
 
+[Daily challenge](https://outred.org/daily/) **Rule for 20 days.**
+
 # Sort the Court!
 
 ## About Sort the Court!

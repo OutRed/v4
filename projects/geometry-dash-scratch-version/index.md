@@ -1,5 +1,7 @@
 > Play Geometry Dash (Scratch Version) free in your browser. Griffpatch's Scratch remake of Geometry Dash, including Stereo Madness.
 
+[Daily challenge](https://outred.org/daily/) **Get past the middle of Stereo Madness.**
+
 # Geometry Dash (Scratch Version)
 
 ## About Geometry Dash (Scratch Version)

@@ -1,5 +1,7 @@
 > Play Cookie Clicker free in your browser. Orteil's cookie game more or less invented a genre.
 
+[Daily challenge](https://outred.org/daily/) **Own 10 grandmas.**
+
 # Cookie Clicker
 
 ## About Cookie Clicker

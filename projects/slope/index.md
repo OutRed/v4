@@ -1,5 +1,7 @@
 > Play Slope free in your browser. Rob Kay's ball rolls down an endless neon slope and speeds up the whole time. There is no brake.
 
+[Daily challenge](https://outred.org/daily/) **Score 50 or more in one run.**
+
 # Slope
 
 ## About Slope

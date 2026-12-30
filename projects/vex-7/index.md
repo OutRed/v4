@@ -1,5 +1,7 @@
 > Play Vex 7 free in your browser. Rockets, gravity tricks and larger levels. The movement is the smoothest of the bunch.
 
+[Daily challenge](https://outred.org/daily/) **Finish Act 1 and Act 2.**
+
 # Vex 7
 
 ## About Vex 7

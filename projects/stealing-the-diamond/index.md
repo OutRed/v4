@@ -1,5 +1,7 @@
 > Play Stealing the Diamond free in your browser. The third Henry Stickmin game and the first big one.
 
+[Daily challenge](https://outred.org/daily/) **Find one ending where Henry gets the diamond.**
+
 # Stealing the Diamond
 
 ## About Stealing the Diamond

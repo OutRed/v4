@@ -1,5 +1,7 @@
 > Play Crossy Road free in your browser. Why did the chicken cross the road? To beat your score.
 
+[Daily challenge](https://outred.org/daily/) **Score 50 or more.**
+
 # Crossy Road
 
 ## About Crossy Road

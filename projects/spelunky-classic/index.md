@@ -1,5 +1,7 @@
 > Play Spelunky Classic free in your browser. Derek Yu's free original from 2008, playable in a browser.
 
+[Daily challenge](https://outred.org/daily/) **Reach the third level of the mines.**
+
 # Spelunky Classic
 
 ## About Spelunky Classic

@@ -1,5 +1,7 @@
 > Play Stick War free in your browser. Start with miners, train swordsmen, archers and giants, and tear down the enemy statue.
 
+[Daily challenge](https://outred.org/daily/) **Win your first 2 battles.**
+
 # Stick War
 
 ## About Stick War

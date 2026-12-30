@@ -1,5 +1,7 @@
 > Play Drive Mad free in your browser. A truck, two buttons and a hundred ways to flip over.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 10 levels.**
+
 # Drive Mad
 
 ## About Drive Mad

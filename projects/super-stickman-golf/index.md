@@ -1,5 +1,7 @@
 > Play Super Stickman Golf free in your browser. Side view golf by Noodlecake over floating islands, tight caves and sticky walls. More of a puzzle than a sport.
 
+[Daily challenge](https://outred.org/daily/) **Finish one course at par or better.**
+
 # Super Stickman Golf
 
 ## About Super Stickman Golf

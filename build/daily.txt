@@ -1,0 +1,73 @@
+# Daily challenge, one line per day: game address name | challenge
+# Day 1 is the first line (December 30, 2026). After the last line it starts again.
+# Only add new lines at the end. Moving or removing lines changes which game is shown today.
+slope|Score 50 or more in one run.
+2048|Make a 512 tile.
+drive-mad|Finish the first 10 levels.
+crossy-road|Score 50 or more.
+wordle|Solve a word in 4 guesses or fewer.
+moto-x3m|Finish the first 5 levels.
+retro-bowl|Win a game by 10 points or more.
+subway-surfers|Collect 200 coins in one run.
+basket-random|Win a match and let the other side score 2 points at most.
+cut-the-rope|Get all 3 stars on 5 different levels.
+ovo|Finish the first 8 levels.
+flappy-bird|Score 10 or more.
+bloxorz|Finish the first 5 stages.
+bloons-td-5|Reach round 25 on any map.
+stack|Stack 25 blocks.
+geometry-dash-scratch-version|Get past the middle of Stereo Madness.
+riddle-school|Escape the school.
+tunnel-rush|Stay alive for 60 seconds in one run.
+cookie-clicker|Own 10 grandmas.
+worlds-hardest-game|Finish the first 3 levels.
+fruit-ninja|Slice 4 fruits with one swipe.
+vex-7|Finish Act 1 and Act 2.
+papas-pizzeria|Finish your first 3 days at work.
+google-snake|Eat 25 pieces of fruit in one run.
+there-is-no-game|Reach the end of the game that is not a game.
+temple-run-2|Run 1,000 meters without falling.
+friday-night-funkin|Beat Week 1 on any difficulty.
+the-impossible-quiz|Reach question 20.
+minesweeper|Clear one full board.
+cluster-rush|Finish the first 5 levels.
+bad-ice-cream|Finish the first 5 levels.
+chrome-dino|Score 500 or more.
+stealing-the-diamond|Find one ending where Henry gets the diamond.
+stick-war|Win your first 2 battles.
+a-dance-of-fire-and-ice|Finish the first world.
+moto-x3m-winter|Finish the first 5 levels.
+achievement-unlocked|Unlock 50 achievements.
+basketball-stars|Win a match by 5 points or more.
+big-tower-tiny-square|Get through the first 10 rooms.
+solitaire|Win one game.
+jetpack-joyride|Fly 1,000 meters in one run.
+fireboy-and-watergirl-forest-temple|Finish the first 3 levels, alone or with a friend.
+spelunky-classic|Reach the third level of the mines.
+this-is-the-only-level|Finish the first 10 stages.
+papas-burgeria|Finish your first 3 days at work.
+rabbit-samurai|Finish the first 5 levels.
+bloons-tower-defense|Reach round 15.
+doodle-jump|Score 5,000 or more.
+superhot-prototype|Reach the end.
+boxing-random|Win a match and lose 2 rounds at most.
+wolfenstein-3d|Finish the first floor.
+escaping-the-prison|Find one of the three ways out.
+stickman-boost|Finish the first 5 levels.
+super-stickman-golf|Finish one course at par or better.
+baldis-basics|Collect 3 notebooks.
+10-minutes-till-dawn|Stay alive for 5 minutes.
+google-feud|Guess 3 answers in one round.
+vex-3|Finish Act 1 and Act 2.
+idle-breakout|Reach level 20.
+getaway-shootout|Win a match.
+factory-balls-forever|Finish the first 10 levels.
+awesome-tanks-2|Finish the first 3 levels.
+champion-island|Beat one of the sport champions.
+moto-x3m-spooky-land|Finish the first 5 levels.
+riddle-school-2|Escape the school again.
+boxhead-2play|Clear the first 5 waves.
+duck-life|Win your first race.
+storm-the-house-2|Make it to day 5.
+sort-the-court|Rule for 20 days.
+worlds-hardest-game-2|Finish the first 3 levels.

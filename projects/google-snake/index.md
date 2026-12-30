@@ -1,5 +1,7 @@
 > Play Google Snake free in your browser. Google's own version of Snake, with extra modes, maps and fruit in the settings menu.
 
+[Daily challenge](https://outred.org/daily/) **Eat 25 pieces of fruit in one run.**
+
 # Google Snake
 
 ## About Google Snake

@@ -1,5 +1,7 @@
 > Play Basketball Stars free in your browser. One on one and two on two street ball by Madpuffers with big headed star players.
 
+[Daily challenge](https://outred.org/daily/) **Win a match by 5 points or more.**
+
 # Basketball Stars
 
 ## About Basketball Stars

@@ -1,5 +1,7 @@
 > Play The Impossible Quiz free in your browser. Splapp me do's quiz of 110 questions where common sense is a trap.
 
+[Daily challenge](https://outred.org/daily/) **Reach question 20.**
+
 # The Impossible Quiz
 
 ## About The Impossible Quiz

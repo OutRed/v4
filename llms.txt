@@ -7,6 +7,7 @@ Every game has its own page with a description, controls and a tip. Every page i
 ## Main pages
 
 - [All games](https://outred.org/projects/index.md): the full list from A to Z
+- [Daily challenge](https://outred.org/daily/index.md): one game and one goal, new every day
 - [About](https://outred.org/about.md): what OutRed is
 - [Contact](https://outred.org/contact.md): report a broken game or ask for a credit or removal. Email: outredgames@gmail.com
 - [Tab cloak](https://outred.org/settings/tabcloak.md): change the title and icon of a browser tab

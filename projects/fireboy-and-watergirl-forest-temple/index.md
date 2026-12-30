@@ -1,5 +1,7 @@
 > Play Fireboy and Watergirl: Forest Temple free in your browser. The classic shared keyboard game.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 3 levels, alone or with a friend.**
+
 # Fireboy and Watergirl: Forest Temple
 
 ## About Fireboy and Watergirl: Forest Temple

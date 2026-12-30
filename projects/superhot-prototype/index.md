@@ -1,5 +1,7 @@
 > Play SUPERHOT Prototype free in your browser. The free 2013 prototype that became the full game.
 
+[Daily challenge](https://outred.org/daily/) **Reach the end.**
+
 # SUPERHOT Prototype
 
 ## About SUPERHOT Prototype

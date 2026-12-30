@@ -1,5 +1,7 @@
 > Play Fruit Ninja free in your browser. Fruit flies up, you slice it, you avoid the bombs.
 
+[Daily challenge](https://outred.org/daily/) **Slice 4 fruits with one swipe.**
+
 # Fruit Ninja
 
 ## About Fruit Ninja

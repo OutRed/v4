@@ -1,5 +1,7 @@
 > Play Cluster Rush free in your browser. You are jumping between speeding trucks. Touch anything that is not a truck and the level restarts.
 
+[Daily challenge](https://outred.org/daily/) **Finish the first 5 levels.**
+
 # Cluster Rush
 
 ## About Cluster Rush

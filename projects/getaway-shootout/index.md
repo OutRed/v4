@@ -1,5 +1,7 @@
 > Play Getaway Shootout free in your browser, with controls and tips. No download, no sign up and nothing to install.
 
+[Daily challenge](https://outred.org/daily/) **Win a match.**
+
 # Getaway Shootout
 
 ## About Getaway Shootout
